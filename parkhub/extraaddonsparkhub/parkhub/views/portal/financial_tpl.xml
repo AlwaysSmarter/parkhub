@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="temp_invoice" name="Invoice">
+        <t t-foreach="invoices" t-as="o">
+            <div style="margin-left:20px;margin-top:20px">
+                <img src='/web/binary/company_logo' class="float-right"
+                    style="height: 65px;width:65px" alt="Logo" /><br />
+                    <span t-esc="o.partner_id.name" /><br />
+                    <span t-esc="o.partner_id.street" /><br />
+                    <span t-esc="o.partner_id.city" />,<span t-esc="o.partner_id.zip" /><br />
+                    <span t-esc="o.partner_id.state_id.name" /><br />
+                    <span t-esc="o.partner_id.country_id.name" /><br />
+                     GSTIN:<span t-esc="o.partner_id.vat"/><br/>
+        <div style="margin-top:80px">
+                    <b>Invoice Date:</b>
+                    <span t-esc="o.invoice_date" />
+                </div>
+        <table style="width:90%; margin-top:30px">
+                    <tr class="active">
+                        <th>Invoice #</th>
+                        <th>Invoice Date</th>
+                        <th class='d-none d-md-table-cell'>Due Date</th>
+                        <th class="text-center">Status</th>
+                        <th class="text-end">Amount Due</th>
+                    </tr>
+                    <tr>
+                        <td>
+                            <t t-esc="o.name" t-if="o.name != '/'" />
+                            <em t-else="">Draft Invoice</em>
+                        </td>
+                        <td>
+                            <span t-field="o.invoice_date" />
+                        </td>
+                        <td class='d-none d-md-table-cell'>
+                            <span t-field="o.invoice_date_due" />
+                        </td>
+                        <td class="tx_status text-center">
+                            <t
+                                t-if="o.state == 'posted' and o.payment_state not in ('in_payment', 'paid', 'reversed')">
+                                <span class="badge rounded-pill text-bg-info">
+                                    <i class="fa fa-fw fa-clock-o" aria-label="Opened"
+                                        title="Opened" role="img"></i>
+                                    <span class="d-none d-md-inline"> Waiting for Payment</span>
+                                </span>
+                            </t>
+                            <t
+                                t-if="o.state == 'posted' and o.payment_state in ('paid', 'in_payment')">
+                                <span class="badge rounded-pill text-bg-success">
+                                    <i class="fa fa-fw fa-check" aria-label="Paid" title="Paid"
+                                        role="img"></i>
+                                    <span class="d-none d-md-inline"> Paid</span>
+                                </span>
+                            </t>
+                            <t t-if="o.state == 'posted' and o.payment_state == 'reversed'">
+                                <span class="badge rounded-pill text-bg-success">
+                                    <i class="fa fa-fw fa-check" aria-label="Reversed"
+                                        title="Reversed" role="img"></i>
+                                    <span class="d-none d-md-inline"> Reversed</span>
+                                </span>
+                            </t>
+                            <t t-if="o.state == 'cancel'">
+                                <span class="badge rounded-pill text-bg-warning">
+                                    <i class="fa fa-fw fa-remove" aria-label="Cancelled"
+                                        title="Cancelled" role="img"></i>
+                                    <span class="d-none d-md-inline"> Cancelled</span>
+                                </span>
+                            </t>
+                        </td>
+                        <td class="text-end">
+                            <span
+                                t-esc="-o.amount_residual if o.move_type == 'out_refund' else o.amount_residual"
+                                t-options='{"widget": "monetary", "display_currency": o.currency_id}' />
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </t>
+    </template>
+
+    <template id="sale_order_portal_id" name="sale_order_portal"
+        inherit_id="account.portal_invoice_page">
+        <xpath expr="//div[hasclass('o_download_pdf')]" position="after">
+            <li class="list-group-item flex-grow-1">
+                <div class="o_download_pdf btn-toolbar flex-sm-nowrap">
+                    <div class="btn-group flex-grow-1 mr-1 mb-1">
+
+                        <a class="btn btn-secondary btn-block o_download_btn" title="Get Reciept">
+                            <i class="fa fa-download" /> Download reciept </a>
+                    </div>
+                </div>
+            </li>
+        </xpath>
+    </template>
+</odoo>

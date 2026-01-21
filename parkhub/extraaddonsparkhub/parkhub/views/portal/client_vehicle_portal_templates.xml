@@ -1,0 +1,111 @@
+<odoo>
+  <template id="parkhub_client_vehicle_template_portal_list" name="My Vehicles">
+    <t t-call="portal.portal_layout">
+      <t t-set="page_name" t-value="'my_vehicles'"/>
+      <div class="o_portal_wrapper">
+        <div class="o_portal_my_doc">
+          <div class="o_portal_my_doc_header">
+            <h2>My Vehicles</h2>
+            <a href="/my/vehicles/add" class="btn btn-primary">Add Vehicle</a>
+          </div>
+          <div class="table-responsive mt-3">
+            <table class="table table-sm table-hover">
+              <thead>
+                <tr>
+                  <th>Make</th>
+                  <th>Model</th>
+                  <th>Fuel Type</th>
+                  <th>Plate Number</th>
+                  <th>Vehicle Type</th>
+                  <th class="text-end">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <t t-if="vehicles">
+                  <t t-foreach="vehicles" t-as="vehicle">
+                    <tr>
+                      <td><t t-esc="vehicle.name"/></td>
+                      <td><t t-esc="vehicle.model"/></td>
+                      <td><t t-esc="vehicle.fuel_type"/></td>
+                      <td><t t-esc="vehicle.plate_number"/></td>
+                      <td><t t-esc="vehicle.vehicle_type_id.name"/></td>
+                      <td class="text-end">
+                        <a t-attf-href="/my/vehicles/{{ vehicle.id }}/edit" class="btn btn-sm btn-outline-primary me-1">Edit</a>
+                        <a t-attf-href="/my/vehicles/{{ vehicle.id }}/delete" class="btn btn-sm btn-outline-danger" onclick="return confirm('Are you sure?')">Delete</a>
+                      </td>
+                    </tr>
+                  </t>
+                </t>
+                <t t-if="not vehicles">
+                  <tr>
+                    <td colspan="6" class="text-center">No vehicles registered yet.</td>
+                  </tr>
+                </t>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </t>
+  </template>
+
+  <template id="parkhub_client_vehicle_template_portal_form" name="Add/Edit Vehicle">
+  <t t-call="portal.portal_layout">
+    <div class="container mt-4">
+      <h2>
+        <t t-if="vehicle">Edit Vehicle</t>
+        <t t-if="not vehicle">Add a New Vehicle</t>
+      </h2>
+      <form method="post">
+        <input t-if="vehicle" type="hidden" name="vehicle_id" t-att-value="vehicle.id"/>
+        <div class="form-group">
+          <label>Make</label>
+          <input type="text" name="make" class="form-control" t-att-value="vehicle.name if vehicle else ''" required="required"/>
+        </div>
+        <div class="form-group">
+          <label>Model</label>
+          <input type="text" name="model" class="form-control" t-att-value="vehicle.model if vehicle else ''" required="required"/>
+        </div>
+        <div class="form-group">
+          <label>Fuel Type</label>
+          <select name="fuel_type" class="form-control">
+            <option value="gasoline" t-att-selected="vehicle and vehicle.fuel_type == 'gasoline'">Gasoline</option>
+            <option value="diesel" t-att-selected="vehicle and vehicle.fuel_type == 'diesel'">Diesel</option>
+            <option value="hybrid" t-att-selected="vehicle and vehicle.fuel_type == 'hybrid'">Hybrid</option>
+            <option value="electric" t-att-selected="vehicle and vehicle.fuel_type == 'electric'">Electric</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Plate Number</label>
+          <input type="text" name="plate" class="form-control" t-att-value="vehicle.plate_number if vehicle else ''" required="required"/>
+        </div>
+        <div class="form-group">
+          <label>Vehicle Type</label>
+          <select name="vehicle_type_id" class="form-control">
+            <t t-foreach="vehicle_types" t-as="vt">
+              <option t-att-value="vt.id"
+                      t-att-selected="vehicle and vehicle.vehicle_type_id and vehicle.vehicle_type_id.id == vt.id">
+                <t t-esc="vt.name"/>
+              </option>
+            </t>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-success mt-2">Save</button>
+      </form>
+    </div>
+  </t>
+</template>
+
+  <template id="parkhub_client_vehicle_template_portal_home_entry" name="Portal: Link to My Vehicles" inherit_id="portal.portal_my_home" customize_show="True" priority="30">
+    <xpath expr="//div[@id='portal_client_bookings']" position="inside">
+        <t t-call="portal.portal_docs_entry" t-if="False"/>
+        <t t-call="portal.portal_docs_entry">
+          <t t-set="icon" t-value="'/portal/static/src/img/portal-connection.svg'"/>
+          <t t-set="title">My Vehicles</t>
+          <t t-set="text">Manage your vehicles</t>
+          <t t-set="url" t-value="'/my/vehicles'"/>
+          <t t-set="config_card" t-value="True"/>
+        </t>
+    </xpath>
+  </template>
+</odoo>

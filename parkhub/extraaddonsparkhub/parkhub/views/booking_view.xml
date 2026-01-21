@@ -1,0 +1,324 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- Graph View -->
+    <record id="booking_graph_view" model="ir.ui.view">
+        <field name="name">parking.booking.graph</field>
+        <field name="model">parking.booking</field>
+        <field name="arch" type="xml">
+            <graph string="Parking Booking Summary">
+                <field name="floor_id"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Pivot View -->
+    <record id="booking_pivot_view" model="ir.ui.view">
+        <field name="name">parking.booking.pivot</field>
+        <field name="model">parking.booking</field>
+        <field name="arch" type="xml">
+            <pivot string="Parking Booking Summary">
+                <field name="floor_id" type="row"/>
+                <field name="state" type="col"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- Kanban View -->
+    <record id="booking_kanban_wizard" model="ir.ui.view">
+        <field name="name">Booking kanban View</field>
+        <field name="model">parking.booking</field>
+        <field name="priority">2</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="customer_name"/>
+                <field name="vehicle_no"/>
+                <field name="check_in"/>
+                <field name="check_out"/>
+                <field name="duration"/>
+                <field name="total_amount"/>
+                <field name="advance_amount"/>
+                <field name="balance"/>
+                <field name="state"/>
+                <field name="currency_id"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click">
+                            <div class="oe_kanban_card oe_kanban_global_click">
+                                <div class="o_kanban_record_top mb16">
+                                    <div class="o_kanban_record_headings mt4">
+                                        <strong class="o_kanban_record_title">
+                                            <span style="font-size:15px;font-weight:bold;">
+                                                <field name="name"/>
+                                            </span>
+                                        </strong>
+                                    </div>
+                                    <strong>
+                                        <field name="total_amount" widget="monetary"
+                                            options="{'currency_field': 'currency_id'}"/>
+                                    </strong>
+                                </div>
+                                <div class="o_kanban_record_bottom">
+                                    <div class="oe_kanban_details">
+                                        <div><b>Booked by:</b> <field name="customer_name"/></div>
+                                        <div><b>Booked on:</b> <field name="check_in"/></div>
+                                    </div>
+                                    <div class="oe_kanban_bottom_right mt8">
+                                        <field name="state" widget="label_selection"
+                                            options="{'classes': {'new': 'primary', 'allotted': 'success', 'released': 'warning', 'invoiced': 'info'}}"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Customer Selection Form -->
+    <record id="booking_customer_selection_wizard" model="ir.ui.view">
+        <field name="name">Booking form View</field>
+        <field name="model">parking.booking</field>
+        <field name="priority">4</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="customer" options="{'no_open': True}"/>
+                </group>
+                <footer>
+                    <button name="create_parking_invoice" string="Save" type="object" class="oe_highlight"/>
+                    <button name="cancel" string="Cancel" special="cancel" class="oe_link"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Booking Tree View -->
+    <record id="booking_tree_view" model="ir.ui.view">
+        <field name="name">Booking tree View</field>
+        <field name="model">parking.booking</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name" decoration-bf="1"/>
+                <field name="customer_name"/>
+                <field name="vehicle_no"/>
+                <field name="vehicle_type"/>
+                <field name="pricing"/>
+                <field name="duration"/>
+                <field name="total_amount" widget="monetary"/>
+                <field name="advance_amount" widget="monetary"/>
+                <field name="balance" widget="monetary"/>
+                <field name="state" widget="badge"
+                    decoration-success="state == 'allotted'"
+                    decoration-warning="state == 'released'"
+                    decoration-info="state == 'invoiced'"
+                    decoration-muted="state == 'new'"/>
+                <field name="create_uid" widget="many2one_avatar_user"/>
+                <field name="create_date" widget="remaining_days"/>
+                <field name="currency_id" invisible="1"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="booking_form_view" model="ir.ui.view">
+        <field name="name">Booking form View</field>
+        <field name="model">parking.booking</field>
+        <field name="priority">1</field>
+        <field name="arch" type="xml">
+            <form duplicate="false">
+                <header>
+                    <button name="book_now" string="Book Now" type="object" class="oe_highlight"
+                        modifiers="{'invisible': [['state', '!=', 'new']]}"/>
+                    <button name="release_parking" string="Release" type="object" class="oe_highlight"
+                        modifiers="{'invisible': [['state', '!=', 'invoiced']]}"/>
+                    <button name="release_parking" string="Pay" type="object" class="oe_highlight"
+                        modifiers="{'invisible': [['state', '!=', 'invoiced']]}"/>
+                    <button name="get_checkout" string="Create Invoice" type="object" class="oe_highlight"
+                        modifiers="{'invisible': [['state', '!=', 'allotted']]}"/>
+                    <field name="state" widget="statusbar"/>
+                    <button name="print_receipt" string="Print Receipt" type="object" class="oe_highlight"
+                        modifiers="{'invisible': [['state', 'not in', ['allotted', 'released', 'invoiced']]]}"/>
+                </header>
+
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button type="object" class="oe_stat_button" icon="fa-pencil-square-o" name="open_invoice_link"
+                            modifiers="{'invisible': [['state', '!=', 'invoiced']]}">
+                            <span><field name="invoice_id" readonly="1"/></span>
+                        </button>
+                    </div>
+
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+
+                    <notebook>
+                        <!-- Booking Tab -->
+                        <page string="Booking">
+                            <group string="Customer Info">
+                                <field name="customer" options="{'no_open': True}" domain="[('user_ids','!=', False)]"
+                                    modifiers="{'readonly': [['state', '!=', 'new']]}"/>
+                            </group>
+
+                            <group string="Vehicle Info">
+                                <group>
+                                    <field name="vehicle_no" modifiers="{'readonly': [['state', '!=', 'new']]}"/>
+                                    <field name="vehicle_type" options="{'no_open': True, 'no_create': True, 'no_quick_create': True, 'no_create_edit': True}"
+                                        modifiers="{'readonly': [['state', '!=', 'new']]}"/>
+                                    <field name="pricing" options="{'no_open': True, 'no_create': True, 'no_quick_create': True, 'no_create_edit': True}"
+                                        modifiers="{'readonly': [['state', '!=', 'new']]}"/>
+                                </group>
+                                <group>
+                                    <field name="floor_id"
+                                        options="{'no_open': True, 'no_create': True, 'no_quick_create': True, 'no_create_edit': True}"
+                                        modifiers="{'required': True, 'readonly': [['state', '!=', 'new']], 'invisible': [['pricing', '=', False]]}"/>
+                                    <field name="zone_id"
+                                        options="{'no_open': True, 'no_create': True, 'no_quick_create': True, 'no_create_edit': True}"
+                                        modifiers="{'readonly': [['state', '!=', 'new']], 'required': [['requires_zone', '=', True]], 'invisible': [['floor_id', '=', False]]}"/>
+                                    <field name="slot_id"
+                                        options="{'no_open': True, 'no_create': True, 'no_quick_create': True, 'no_create_edit': True}"
+                                        modifiers="{'readonly': [['state', '!=', 'new']], 'required': [['requires_slot', '=', True]], 'invisible': [['floor_id', '=', False]]}"/>
+                                </group>
+                            </group>
+
+                            <group string="Booking Info">
+                                <group>
+                                    <field name="check_in" modifiers="{'readonly': [['state', '!=', 'new']]}"/>
+                                    <field name="duration_selection"
+                                        modifiers="{'required': True, 'invisible': [['state', '!=', 'new']]}"/>
+                                    <field name="check_out" readonly="1"/>
+                                    <field name="duration" readonly="1"/>
+                                    <field name="duration_unit" readonly="1"/>
+                                </group>
+                                <group>
+                                    <field name="total_amount" readonly="1"/>
+                                    <field name="advance_amount" modifiers="{'readonly': [['state', 'in', ['released','invoiced']]]}"/>
+                                    <field name="balance"/>
+                                    <field name="possible_violation"/>
+                                </group>
+                            </group>
+
+                            <separator string="Description"/>
+                            <field name="description"/>
+                        </page>
+
+                        <!-- Controller Tab -->
+                        <page string="Controller">
+                            <group string="Proof Images">
+                                <group>
+                                    <field name="proof_img_1" widget="image" class="oe_avatar"/>
+                                    <field name="proof_im_1_at" readonly="1"/>
+                                </group>
+                                <group>
+                                    <field name="proof_img_2" widget="image" class="oe_avatar"/>
+                                    <field name="proof_im_2_at" readonly="1"/>
+                                </group>
+                            </group>
+
+                            <group string="Controller Info">
+                                <field name="controller_id" readonly="1"/>
+                                <field name="proof_img_1_gis" readonly="1"/>
+                                <field name="proof_img_2_gis" readonly="1"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+
+                <footer>
+                    <button string="Book Now" class="btn-primary" name="book_now" type="object"
+                        modifiers="{'invisible': [['context.check_val', '=', False]]}"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"
+                        modifiers="{'invisible': [['context.check_val', '=', False]]}"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="booking_form_wizard" model="ir.ui.view">
+        <field name="name">Booking form View</field>
+        <field name="model">parking.booking</field>
+        <field name="priority">2</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="check_in" readonly="1"/>
+                    <field name="duration_selection"
+                        modifiers="{'required': True, 'invisible': [['state', '!=', 'new']]}"/>
+                    <field name="check_out" readonly="1"/>
+                    <field name="duration" readonly="1"/>
+                    <field name="duration_unit" readonly="1"/>
+                    <field name="total_amount"/>
+                    <field name="advance_amount" readonly="1"/>
+                    <field name="balance"/>
+                    <field name="pricing" readonly="1" modifiers="{'invisible': True}"/>
+                    <field name="vehicle_type" readonly="1" modifiers="{'invisible': True}"/>
+                    <field name="pricelist_id" readonly="1" modifiers="{'invisible': True}"/>
+                    <field name="state" readonly="1" modifiers="{'invisible': True}"/>
+                    <field name="currency_id" readonly="1" modifiers="{'invisible': True}"/>
+                </group>
+                <footer>
+                    <button name="create_parking_invoice" string="Create Invoice" type="object"
+                        context="{'confirm_invoice': True}" class="oe_highlight"/>
+                    <button name="cancel" string="Cancel" special="cancel" class="oe_link"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+
+    <!-- Search View -->
+    <record id="booking_search_view" model="ir.ui.view">
+        <field name="name">Booking search View</field>
+        <field name="model">parking.booking</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="customer"/>
+                <field name="vehicle_no"/>
+                <field name="vehicle_type"/>
+                <field name="pricing"/>
+                <field name="duration"/>
+                <field name="total_amount"/>
+                <field name="advance_amount"/>
+                <field name="balance"/>
+                <field name="state"/>
+                <field name="floor_id"/>
+                <filter string="Allotted" name="allotted" domain="[('state','=','allotted')]"/>
+                <filter string="Release" name="released" domain="[('state','=','released')]"/>
+                <filter string="Invoiced" name="invoiced" domain="[('state','=','invoiced')]"/>
+                <filter string="Active" name="active_true" domain="[('active','=',True)]"/>
+                <filter string="Inactive" name="active_false" domain="[('active','=',False)]"/>
+                <group string="Group By Floor">
+                    <filter name="group_by_floor" string="Floor" context="{'group_by': 'floor_id'}"/>
+                </group>
+                <group string="Group By Vehicle Type">
+                    <filter name="group_by_type" string="Vehicle Type" context="{'group_by': 'vehicle_type'}"/>
+                </group>
+                <group string="Group By Customer">
+                    <filter name="group_by_customer" string="Customer" context="{'group_by': 'customer'}"/>
+                </group>
+                <group string="Group By State">
+                    <filter name="group_by_state" string="State" context="{'group_by': 'state'}"/>
+                </group>
+                <group string="Group By Pricing">
+                    <filter name="group_by_pricing" string="Pricing" context="{'group_by': 'pricing'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="booking_action" model="ir.actions.act_window">
+        <field name="name">Bookings</field>
+        <field name="res_model">parking.booking</field>
+        <field name="context">{'check_val': False}</field>
+        <field name="view_mode">kanban,tree,form</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,28 @@
+<odoo>
+  <data noupdate="1">
+    <record id="group_parkhub_client" model="res.groups">
+      <field name="name">ParkHub Client</field>
+      <field name="category_id" ref="base.module_category_hidden"/>
+    </record>
+
+    <record id="group_parkhub_manager" model="res.groups">
+      <field name="name">ParkHub Manager</field>
+      <field name="category_id" ref="base.module_category_hidden"/>
+    </record>
+
+    <record id="group_parkhub_controller" model="res.groups">
+      <field name="name">ParkHub Controller</field>
+      <field name="category_id" ref="base.module_category_hidden"/>
+    </record>
+
+    <record id="group_parkhub_controller_supervisor" model="res.groups">
+      <field name="name">ParkHub Controller Supervisor</field>
+      <field name="category_id" ref="base.module_category_hidden"/>
+    </record>
+
+    <record id="group_parkhub_controller_commander" model="res.groups">
+      <field name="name">ParkHub Controller Commander</field>
+      <field name="category_id" ref="base.module_category_hidden"/>
+    </record>
+  </data>
+</odoo>

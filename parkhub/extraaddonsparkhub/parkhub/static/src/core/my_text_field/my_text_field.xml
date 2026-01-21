@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+
+<t t-name="parkhub.MyTextField">
+  <input t-att-id="props.id" class="text-danger" t-att-value="props.value" onChange.bind="onChange" />
+</t>
+
+</templates>

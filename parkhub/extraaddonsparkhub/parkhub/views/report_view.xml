@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="report_action_floor" model="ir.actions.act_window">
+        <field name="name">Booking Report</field>
+        <field name="res_model">parking.booking</field>
+        <field name="domain"></field>
+        <field name="view_mode">graph,pivot</field>
+    </record>
+</odoo>

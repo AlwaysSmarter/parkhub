@@ -1,0 +1,18 @@
+<odoo>
+    <record id="view_company_form_inherit_parking" model="ir.ui.view">
+        <field name="name">res.company.form.inherit.parking</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+            <!-- Add a new tab inside the notebook -->
+            <xpath expr="//notebook" position="inside">
+                <page string="Parking Settings">
+                    <group>
+                        <field name="requires_zone"/>
+                        <field name="requires_slot"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+  <!-- Tree view -->
+  <record id="view_qcm_prescription_tree" model="ir.ui.view">
+    <field name="name">qcm.prescription.tree</field>
+    <field name="model">qcm.prescription</field>
+    <field name="arch" type="xml">
+      <tree>
+        <field name="state"/>
+        <field name="name"/>
+        <field name="patient_id"/>
+        <field name="physician_id"/>
+        <field name="prescription_date"/>
+      </tree>
+    </field>
+  </record>
+  <record id="view_qcm_prescription_kanban" model="ir.ui.view">
+    <field name="name">qcm.prescription.kanban</field>
+    <field name="model">qcm.prescription</field>
+    <field name="arch" type="xml">
+      <kanban class="o_kanban_small_column" default_group_by="state" group_create="false" default_open="true">
+        <field name="state"/>
+        <field name="name"/>
+        <field name="patient_id"/>
+        <field name="physician_id"/>
+        <field name="prescription_date"/>
+
+        <templates>
+          <t t-name="kanban-box">
+            <div class="oe_kanban_card">
+               <a type="open">
+                  <strong><field name="name"/></strong><br/>
+                  <span><field name="patient_id"/></span><br/>
+                  <span><field name="physician_id"/></span><br/>
+                  <span><field name="prescription_date"/></span>
+               </a>
+            </div>
+          </t>
+        </templates>
+      </kanban>
+    </field>
+  </record>
+
+  <!-- Form view -->
+  <record id="view_qcm_prescription_form" model="ir.ui.view">
+    <field name="name">qcm.prescription.form</field>
+    <field name="model">qcm.prescription</field>
+    <field name="priority">1</field>
+    <field name="arch" type="xml">
+      <form string="Prescription" duplicate="false">
+        <sheet>
+            <div class="oe_button_box" name="button_box" >
+                <button name="action_print_prescription"
+                        string="Print"
+                        type="object"
+                        class="btn btn-primary"/>
+                <button name="action_preview_prescription"
+                        string="Preview"
+                        type="object"
+                        class="btn btn-outline-secondary"/>
+            </div>
+
+          <!-- Hidden fields used for visibility modifiers -->
+          <field name="id" invisible="1"/>
+          <field name="show_btn_issue" invisible="1"/>
+          <field name="show_btn_start_client_review" invisible="1"/>
+          <field name="show_btn_client_approve" invisible="1"/>
+          <field name="show_btn_client_reject" invisible="1"/>
+          <field name="show_btn_start_qatarcare_review" invisible="1"/>
+          <field name="show_btn_qatarcare_approve" invisible="1"/>
+          <field name="show_btn_qatarcare_reject" invisible="1"/>
+          <field name="show_btn_schedule" invisible="1"/>
+          <field name="show_btn_scheduling" invisible="1"/>
+          <field name="show_btn_payment" invisible="1"/>
+          <field name="show_btn_pay" invisible="1"/>
+          <field name="show_btn_settle" invisible="1"/>
+          <field name="show_btn_print" invisible="1"/>
+          <field name="show_unsaved_prescription" invisible="1"/>
+          <!-- Add all other visibility control fields here -->
+          <header>
+              <field name="state" widget="statusbar"
+                     statusbar_visible="draft,issued,client_review,client_approved,client_rejected,qatarcare_review,qatarcare_approved,qatarcare_rejected,scheduled,paid,settled"/>
+          </header>
+
+          <group col="2">
+              <group>
+                <div invisible="not show_btn_issue">
+                  <button name="action_issue" string="Issue prescription" type="object" class="btn btn-success qcm-btn-wide"/>
+                </div>
+                <div invisible="not show_btn_start_client_review">
+                  <button name="action_start_client_review" string="Start review" type="object" class="btn btn-success qcm-btn-wide"/>
+                </div>
+                <div invisible="not show_btn_client_approve">
+                  <button name="action_client_approve" string="Client Approve" type="object" class="btn btn-success qcm-btn-wide"/>
+                </div>
+                <div invisible="not show_btn_client_reject">
+                  <button name="action_client_reject" string="Client Reject" type="object" class="btn btn-danger qcm-btn-wide"/>
+                </div>
+                <div invisible="not show_btn_start_qatarcare_review">
+                  <button name="action_start_qatarcare_review" string="QC Start review" type="object" class="btn btn-success qcm-btn-wide"/>
+                </div>
+                <div invisible="not show_btn_qatarcare_approve">
+                  <button name="action_qatarcare_approve" string="QC Approve" type="object" class="btn btn-success qcm-btn-wide"/>
+                </div>
+                <div invisible="not show_btn_qatarcare_reject">
+                  <button name="action_qatarcare_reject" string="QC Reject" type="object" class="btn btn-danger qcm-btn-wide"/>
+                </div>
+                <div invisible="not show_btn_schedule">
+                  <button name="action_schedule_payment" string="Schedule" type="object" class="btn btn-success qcm-btn-wide"/>
+                </div>
+                <div invisible="not show_btn_pay">
+                  <button name="action_mark_paid" string="Paid" type="object" class="btn btn-success qcm-btn-wide" />
+                </div>
+                <div invisible="not show_btn_settle">
+                  <button name="action_mark_settled" string="Settled" type="object" class="btn btn-success qcm-btn-wide"/>
+                </div>
+              </group>
+              <!-- PRINT BUTTON ON RIGHT SIDE WITH DEFAULT STYLE -->
+          </group>
+
+          <group string="Payment" invisible="not show_btn_payment">
+            <group col="1">
+              <field name="payment_slip" filename="payment_slip_filename"/>
+            </group>
+          </group>
+
+          <group string="Scheduling" invisible="not show_btn_scheduling">
+            <group col="3">
+              <field name="scheduled_date" widget="datetime"/>
+              <field name="pharmacy_id"/>
+              <field name="liaison_officer_id" domain="[('groups_id','in',[%(qcm.group_qcm_liaison_officer)s])]" />
+            </group>
+          </group>
+
+
+          <div class="oe_title">
+              <h1><field name="name" readonly="1"/></h1>
+          </div>
+
+          <group col="2">
+            <group col="1">
+              <field name="prescription_date"/>
+              <field name="physician_id"/>
+              <field name="patient_id"/>
+              <field name="consent_document" filename="consent_filename"/>
+
+            </group>
+            <group col="1" style="display: flex; flex-direction: column;">
+              <field name="diagnosis"/>
+              <field name="clinical_notes"/>
+            </group>
+            <group>
+              <field name="company_id" groups="base.group_multi_company"/>
+            </group>
+          </group>
+          <notebook>
+            <page string="Prescription Lines">
+              <div invisible="not show_unsaved_prescription">
+                <label string="Please save the prescription before adding medications." for="prescription_line_ids"
+                 class="text-danger o_form_label"/>
+              </div>
+              <field name="prescription_line_ids"
+                     context="{'default_prescription_id': id}"
+                     create="true" edit="true"
+                     reload_create="true" force_save="1">
+                <tree>
+                  <field name="medication_image" widget="image" class="qcm_line_img"/>
+                  <field name="medication_display_name"/>
+                  <field name="dosage"/>
+                  <field name="frequency"/>
+                  <field name="duration"/>
+                  <field name="medication_notes" readonly="1"/>
+                </tree>
+                <form>
+                  <group>
+                    <field name="medication_id"/>
+                    <field name="dosage"/>
+                    <field name="frequency"/>
+                    <field name="duration"/>
+                  </group>
+                  <group>
+                    <field name="medication_image" widget="image" readonly="1"/>
+                    <field name="medication_concentration"/>
+                    <field name="route_name"/>
+                    <field name="dosage_form"/>
+                    <field name="medication_notes"/>
+                  </group>
+                </form>
+              </field>
+            </page>
+            <page string="Documents">
+              <field name="clinical_attachments" widget="many2many_binary"/>
+            </page>
+            <page string="Rejection Reasons">
+              <group col="2">
+                <field name="client_rejection_reason"/>
+                <field name="qatarcare_rejection_reason"/>
+              </group>
+            </page>
+          </notebook>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="view_qcm_prescription_search" model="ir.ui.view">
+    <field name="name">qcm.prescription.search</field>
+    <field name="model">qcm.prescription</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="name"/>
+        <field name="state"/>
+        <field name="physician_id"/>
+        <field name="patient_id"/>
+      </search>
+    </field>
+  </record>
+
+  <!-- Action -->
+  <record id="action_qcm_prescription" model="ir.actions.act_window">
+    <field name="name">Prescriptions</field>
+    <field name="res_model">qcm.prescription</field>
+    <field name="view_mode">kanban,tree,form</field>
+  </record>
+
+  <!-- Menu -->
+</odoo>

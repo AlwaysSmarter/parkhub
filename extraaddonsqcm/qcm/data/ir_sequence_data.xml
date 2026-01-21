@@ -1,0 +1,9 @@
+<odoo>
+  <record id="seq_qcm_prescription" model="ir.sequence">
+    <field name="name">Prescription Sequence</field>
+    <field name="code">qcm.prescription</field>
+    <field name="prefix">RX/</field>
+    <field name="padding">4</field>
+    <field name="number_next">1</field>
+  </record>
+</odoo>

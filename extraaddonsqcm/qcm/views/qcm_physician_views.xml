@@ -1,0 +1,85 @@
+<odoo>
+  <!-- Form View -->
+  <record id="view_qcm_physician_form" model="ir.ui.view">
+    <field name="name">qcm.physician.form</field>
+    <field name="model">qcm.physician</field>
+    <field name="arch" type="xml">
+      <form string="Physician">
+        <sheet>
+          <header>
+            <field name="show_btn_create_user" invisible="1"/>
+            <div invisible="not show_btn_create_user">
+                  <button name="action_create_user"
+                    string="Create Login"
+                    type="object"
+                    class="btn btn-primary"
+                    modifiers='{"invisible": [["user_id", "!=", False]]}'/>
+            </div>
+            <div invisible="show_btn_create_user">
+                  <button name="action_reset_physician_pass"
+                    string="Reset Password"
+                    type="object"
+                    class="btn btn-primary"
+                    modifiers='{"invisible": [["user_id", "!=", False]]}'/>
+            </div>
+          </header>
+          <group col="1">
+            <group col="2">
+              <group>
+                <field name="name"/>
+              </group>
+              <group>
+                <field name="partner_id"/>
+              </group>
+              <group>
+                <field name="mobile_phone"/>
+              </group>
+              <group>
+                <field name="email"/>
+              </group>
+            </group>
+            <group>
+              <field name="specialty"/>
+              <field name="license_number"/>
+            </group>
+            <group col="2">
+              <group>
+                <field name="employer"/>
+              </group>
+              <group>
+                <field name="employer_id"/>
+              </group>
+            </group>
+            <group>
+              <field name="can_prescribe"/>
+            </group>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <!-- Tree View -->
+  <record id="view_qcm_physician_tree" model="ir.ui.view">
+    <field name="name">qcm.physician.tree</field>
+    <field name="model">qcm.physician</field>
+    <field name="arch" type="xml">
+      <tree>
+          <field name="name"/>
+          <field name="specialty"/>
+          <field name="employer"/>
+          <field name="mobile_phone"/>
+          <field name="email"/>
+          <field name="can_prescribe"/>
+      </tree>
+    </field>
+  </record>
+
+  <!-- Action -->
+  <record id="action_qcm_physician" model="ir.actions.act_window">
+    <field name="name">Physicians</field>
+    <field name="res_model">qcm.physician</field>
+    <field name="view_mode">tree,form</field>
+  </record>
+
+</odoo>

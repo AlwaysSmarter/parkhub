@@ -1,0 +1,45 @@
+# Translation template for parkhub_client_vehicle
+msgid "Make"
+msgstr ""
+
+msgid "Model"
+msgstr ""
+
+msgid "Fuel Type"
+msgstr ""
+
+msgid "Gasoline"
+msgstr ""
+
+msgid "Diesel"
+msgstr ""
+
+msgid "Hybrid"
+msgstr ""
+
+msgid "Electric"
+msgstr ""
+
+msgid "Plate Number"
+msgstr ""
+
+msgid "Client"
+msgstr ""
+
+msgid "Vehicles can only be registered for clients who signed up through the site."
+msgstr ""
+
+msgid "My Vehicles"
+msgstr ""
+
+msgid "Add Vehicle"
+msgstr ""
+
+msgid "Add a New Vehicle"
+msgstr ""
+
+msgid "No vehicles registered yet."
+msgstr ""
+
+msgid "Save"
+msgstr ""

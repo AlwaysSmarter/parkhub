@@ -1,0 +1,95 @@
+<odoo>
+    <record id="view_qcm_patient_tree" model="ir.ui.view">
+        <field name="name">qcm.res.partner.patient.tree</field>
+        <field name="model">res.partner</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="qid"/>
+                <field name="gender"/>
+                <field name="birth_date"/>
+                <field name="age"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_qcm_patient_list" model="ir.actions.act_window">
+        <field name="name">Patients</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('is_patient', '=', True)]</field>
+        <field name="context">{'default_is_patient': True}</field>
+        <field name="view_id" ref="qcm.view_qcm_patient_tree"/>
+    </record>
+
+    <record id="view_partner_form_qcm_inherit" model="ir.ui.view">
+        <field name="name">qcm.res.partner.form</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="priority" eval="100"/>
+        <field name="arch" type="xml">
+            <!-- Add user_id inside the header or a group to satisfy validation -->
+            <xpath expr="//form" position="inside">
+                <group invisible="1">
+                    <field name="user_id"/>
+                </group>
+            </xpath>
+
+            <!-- Remove company-related fields -->
+            <xpath expr="//field[@name='company_type']" position="replace"/>
+            <xpath expr="//field[@name='vat']" position="replace">
+                <group>
+                    <field name="qid"/>
+                    <field name="gender"/>
+                    <field name="birth_date"/>
+                    <field name="age" readonly="1"/>
+                </group>
+            </xpath>
+
+            <!-- Replace with QID -->
+            <xpath expr="//field[@name='street2']" position="replace">
+                <group invisible="1">
+                    <field name="street2"  />
+                </group>
+                <group col="4">
+                    <group col="2" cospan="2">
+                    <field name="area"/>
+                    </group>
+                    <group col="1">
+                    <field name="building"/>
+                    </group>
+                    <group col="1">
+                    <field name="zone"/>
+                    </group>
+                </group>
+            </xpath>
+
+            <!-- Remove the Sales & Purchase tab -->
+            <xpath expr="//page[@name='sales_purchases']" position="replace"/>
+
+            <!-- Move Patient Info tab to the top -->
+           <xpath expr="//notebook" position="replace">
+            <notebook>
+                <page string="Patient Info" class="o_notebook_active">
+                    <group>
+                        <field name="nationality_id"/>
+                        <!-- Add more fields here -->
+                    </group>
+                </page>
+                <page string="Contacts &amp; Addresses">
+                    <field name="child_ids" context="{'default_is_company': False}">
+                        <tree editable="bottom">
+                            <field name="name"/>
+                            <field name="email"/>
+                        </tree>
+                    </field>
+                </page>
+                <page string="Internal Notes">
+                    <field name="comment"/>
+                </page>
+            </notebook>
+        </xpath>
+
+        </field>
+    </record>
+</odoo>

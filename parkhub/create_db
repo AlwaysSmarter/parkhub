@@ -1,0 +1,3 @@
+docker exec -it <postgres-container-name> bash
+psql -U odoo -d postgres -c "CREATE DATABASE raduichim OWNER odoo;"
+psql -U odoo -d raduichim -f /tmp/raduichim.sql

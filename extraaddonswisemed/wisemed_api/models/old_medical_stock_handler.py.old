@@ -1,0 +1,159 @@
+# -*- coding:utf-8 -*-
+#############################################################################
+#
+#    thinkIT ring SRL
+#    Copyright (C) 2025-TODAY thinkIT ring SRL (<https://think-it.ro>)
+#    Author: Radu Ichim (radu.ichim@think-it.ro)
+#
+#    Generalized medical stock consumption module
+#    Licensed under LGPL-3
+#
+#############################################################################
+
+from odoo import models, api
+from odoo.exceptions import UserError
+import math
+
+class WMStockConsumer(models.Model):
+    _name = 'wisemed.stock.handler'
+    _description = 'WiseMED Generalized Medical Consumables Handler'
+
+    @api.model
+    def process_stock_consumption(self, payload):
+        try:
+            product_id = int(payload.get("product_code"))
+            from_main_stock_id = int(payload.get("from_main_stock"))
+            to_consumer_stock_id = int(payload.get("to_consumer_stock"))
+            quantity = float(payload.get("quantity", 1))
+            subunit = float(payload.get("consuming_sub_unit", 1))
+            origin_fisa_id = payload.get("origin_fisa_id")
+            origin_serviciu_id = payload.get("origin_serviciu_id")
+            origin_text = f"WiseMED F{origin_fisa_id}/S{origin_serviciu_id}"
+
+            # Step 1: Validate stock locations
+            loc_obj = self.env["stock.location"]
+            from_main = loc_obj.browse(from_main_stock_id)
+            to_consumer = loc_obj.browse(to_consumer_stock_id)
+
+            if not from_main.exists() or from_main.usage != 'internal':
+                return {"success": False, "error": "Invalid main stock location."}
+            if not to_consumer.exists() or to_consumer.usage != 'internal':
+                return {"success": False, "error": "Invalid consumer stock location."}
+
+            # Step 2: Get or create operational stock under consumer
+            op_name = to_consumer.name + "-OP"
+            to_operational = loc_obj.search([
+                ("name", "=", op_name),
+                ("location_id", "=", to_consumer.id),
+                ("usage", "=", "view")  # ✅ Virtual location, not counted in real stock
+            ], limit=1)
+            if not to_operational:
+                to_operational = loc_obj.create({
+                    "name": op_name,
+                    "location_id": to_consumer.id,
+                    "usage": "internal"
+                })
+                self.env.cr.commit()  # ⚠️ safe here only if nothing else was touched
+            if not to_operational.exists():
+                return {"success": False, "error": "Invalid operational stock location."}
+
+            # Step 3: Get product and UoM factor
+            product = self.env["product.product"].browse(product_id)
+            if not product.exists():
+                return {"success": False, "error": f"Product ID {product_id} not found."}
+
+            # Stock UoM (e.g. flask of 10ml, box of 30 pills)
+            stock_uom = product.uom_id
+            uom_factor = stock_uom.factor  # How many base units per 1 UoM
+            if uom_factor <= 0:
+                return {"success": False, "error": "Invalid UoM factor for product."}
+
+            # Calculate total required base units (e.g. 20ml, 20 pills, 20 wipes)
+            total_base_units_needed = quantity * subunit
+            full_units_required = math.ceil(total_base_units_needed / uom_factor)
+
+            # Step 4: Check operational stock in base units
+            op_stock = self.env["stock.quant"].read_group(
+                [("product_id", "=", product.id), ("location_id", "=", to_operational.id)],
+                ["quantity:sum"], ["product_id"]
+            )
+            op_qty = op_stock[0]["quantity"] if op_stock else 0.0
+
+            if op_qty >= total_base_units_needed:
+                # Enough in operational → consume subunits directly
+                self.env["stock.wm_medicines_stock_transfer"].sudo().move_product(
+                    product_id=product.id,
+                    source_location_id=to_operational.id,
+                    dest_location_id=self.env['stock.location'].search([('usage', '=', 'customer')], limit=1),
+                    quantity=total_base_units_needed,
+                    origin=origin_text,
+                    movement_type=6
+                )
+                return {
+                    "success": True,
+                    "message": f"Consumed {total_base_units_needed} base units from operational stock.",
+                    "operational_stock_remaining": op_qty - total_base_units_needed,
+                    "operational_location_id": to_operational.id
+                }
+
+            # Step 5: Check consumer stock (stocked in full units)
+            consumer_stock = self.env["stock.quant"].read_group(
+                [("product_id", "=", product.id), ("location_id", "=", to_consumer.id)],
+                ["quantity:sum"], ["product_id"]
+            )
+            consumer_qty = consumer_stock[0]["quantity"] if consumer_stock else 0.0
+
+            # If not enough full units, refill from main stock
+            if consumer_qty < full_units_required:
+                # Check availability in main
+                main_stock = self.env["stock.quant"].read_group(
+                    [("product_id", "=", product.id), ("location_id", "=", from_main.id)],
+                    ["quantity:sum"], ["product_id"]
+                )
+                main_qty = main_stock[0]["quantity"] if main_stock else 0.0
+                missing = full_units_required - consumer_qty
+
+                if main_qty < missing:
+                    return {
+                        "success": False,
+                        "error": f"Not enough stock. Need {full_units_required} full units. Only {consumer_qty} in consumer, {main_qty} in main."
+                    }
+
+                # Transfer missing units from main to consumer
+                self.env["stock.wm_medicines_stock_transfer"].sudo().move_product(
+                    product_id=product.id,
+                    source_location_id=from_main.id,
+                    dest_location_id=to_consumer.id,
+                    quantity=missing,
+                    origin=origin_text + " | AUTO REFILL TO CONSUMER",
+                    movement_type=5
+                )
+                consumer_qty += missing
+
+            # Step 6: Move required full units to operational
+            self.env["stock.wm_medicines_stock_transfer"].sudo().move_product(
+                product_id=product.id,
+                source_location_id=to_consumer.id,
+                dest_location_id=to_operational.id,
+                quantity=full_units_required,
+                origin=origin_text + " | AUTO TO OPERATIONAL",
+                movement_type=5
+            )
+
+            # Step 7: Consume from operational the base units requested
+            self.env["stock.wm_medicines_stock_transfer"].sudo().move_product(
+                product_id=product.id,
+                source_location_id=to_operational.id,
+                dest_location_id=self.env.ref("stock.location_output").id,
+                quantity=total_base_units_needed,
+                origin=origin_text,
+                movement_type=6
+            )
+
+            return {
+                "success": True,
+                "message": f"Transferred {full_units_required} stock units and consumed {total_base_units_needed} base units.",
+                "operational_location_id": to_operational.id
+            }
+        except Exception as e:
+            raise UserError(f"Failed to consume product: {str(e)}")

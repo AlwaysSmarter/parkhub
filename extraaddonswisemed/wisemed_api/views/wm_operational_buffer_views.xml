@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+     <!-- Form View -->
+    <record id="wisemed_operational_buffer_history_view_form" model="ir.ui.view">
+        <field name="name">wisemed.operational.buffer.history.view.form</field>
+        <field name="model">wisemed.operational.buffer.history</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group cols="2">
+                        <group>
+                            <field name="product_id"/>
+                            <field name="quantity_available"/>
+                            <field name="unit_price"/>
+                            <field name="product_lot"/>
+                        </group>
+                        <group>
+                            <field name="location_id"/>
+                            <field name="quantity_consumed"/>
+                            <field name="unit_size"/>
+                            <field name="product_expirationdate"/>
+                        </group>
+                    </group>
+
+                    <group cols="2">
+                        <group>
+                            <field name="origin_fisa_id"/>
+                        </group>
+                        <group>
+                            <field name="origin_serviciu_id"/>
+                        </group>
+                    </group>
+
+                    <group>
+                        <field name="note"/>
+                    </group>
+                </sheet>
+            </form>
+
+
+        </field>
+    </record>
+
+    <!-- Tree View -->
+    <record id="wisemed_operational_buffer_history_view_tree" model="ir.ui.view">
+        <field name="name">wisemed.operational.buffer.history.view.tree</field>
+        <field name="model">wisemed.operational.buffer.history</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="product_id"/>
+                <field name="location_id"/>
+                <field name="quantity_available"/>
+                <field name="quantity_consumed"/>
+                <field name="unit_price"/>
+                <field name="product_lot"/>
+                <field name="product_expirationdate"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="wisemed_operational_buffer_history_view_search" model="ir.ui.view">
+        <field name="name">wisemed.operational.buffer.history.view.search</field>
+        <field name="model">wisemed.operational.buffer.history</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="product_id"/>
+                <field name="location_id"/>
+                <field name="product_lot"/>
+                <field name="origin_fisa_id"/>
+                <field name="origin_serviciu_id"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="wisemed_operational_buffer_history_root_action" model="ir.actions.act_window">
+        <field name="name">Operational Buffers</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">wisemed.operational.buffer.history</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="wisemed_operational_buffer_history_view_search"/>
+        <field name="help" type="html">
+            <p>Virtual buffer entries created for fractional consumptions in WiseMED.</p>
+        </field>
+    </record>
+
+    <!-- Menuitem under Inventory → Reporting -->
+    <menuitem id="wisemed_operational_buffer_history_root"
+              name="Operational Buffers"
+              parent="wisemed_api_root"
+              action="wisemed_operational_buffer_history_root_action"
+              sequence="20"/>
+</odoo>

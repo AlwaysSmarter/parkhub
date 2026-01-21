@@ -1,0 +1,27 @@
+<odoo>
+  <template id="report_parking_violation_document">
+    <t t-call="web.html_container">
+      <t t-foreach="docs" t-as="o">
+        <div class="page">
+          <!-- Imaginea de probă -->
+         <t t-if="o.proof_image_1">
+              <div style="text-align: center; margin-bottom: 16px;">
+<!--                <img t-att-src="'data:image/png;base64,%s' % (o.proof_image_1.decode('utf-8') if isinstance(o.proof_image_1, bytes) else o.proof_image_1)"-->
+<!--                     style="max-width: 100%; height: auto; min-height: 60mm; object-fit: contain;"/>-->
+                  <img t-att-src="'https://parkhub.ro/web/image/parking.violation/%s/proof_image_1' % (o.id)"
+                     style="max-width: 100%; height: auto; min-height: 60mm; object-fit: contain;"/>
+
+
+              </div>
+            </t>
+
+
+          <!-- Titlul și detalii -->
+          <h2>Informare pentru: <t t-esc="o.vehicle_no"/></h2>
+          <p>Tip: <t t-esc="dict(o._fields['violation_type'].selection).get(o.violation_type)"/></p>
+          <p>Data, ora constatarii: <t t-esc="o.observed_at"/></p>
+        </div>
+      </t>
+    </t>
+  </template>
+</odoo>

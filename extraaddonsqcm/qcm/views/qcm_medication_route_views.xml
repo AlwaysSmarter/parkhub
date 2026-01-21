@@ -1,0 +1,35 @@
+<odoo>
+    <record id="view_qcm_medication_route_tree" model="ir.ui.view">
+        <field name="name">qcm.medication.route.tree</field>
+        <field name="model">qcm.medication.route</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="is_active"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_qcm_medication_route_form" model="ir.ui.view">
+        <field name="name">qcm.medication.route.form</field>
+        <field name="model">qcm.medication.route</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="name"/>
+                    <field name="code"/>
+                    <field name="description"/>
+                    <field name="is_active"/>
+                </group>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_qcm_medication_route" model="ir.actions.act_window">
+        <field name="name">Medication Routes</field>
+        <field name="res_model">qcm.medication.route</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+</odoo>

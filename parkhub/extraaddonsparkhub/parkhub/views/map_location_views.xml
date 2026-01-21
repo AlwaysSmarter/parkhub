@@ -1,0 +1,27 @@
+<odoo>
+  <record id="parkhub_map_location_form" model="ir.ui.view">
+    <field name="name">parkhub.map.location.form</field>
+    <field name="model">parkhub.map.location</field>
+    <field name="arch" type="xml">
+      <form>
+        <sheet>
+          <group>
+            <field name="name"/>
+            <!-- Horizontal layout for lat/lng -->
+            <group col="2">
+              <group>
+                <field name="latitude"/>
+              </group>
+              <group>
+                <field name="longitude"/>
+              </group>
+            </group>
+            <!-- Hidden GeoJSON -->
+            <field name="geojson" invisible="1"/>
+            <field name="map_preview" widget="parkhub.map_field" options="{'zoom': '15'}"/>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+</odoo>

@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  odoo:
+    # image: office.think-it.ro:7444/parkhub/parkhub-docker/parkhub-odoo17-amd64:latest
+    image: odoo:17
+    env_file: .env
+    depends_on:
+      - postgres
+    ports:
+      - "8069:8069"
+    volumes:
+      - parkhub-data:/var/lib/odoo
+      - ./extraaddonsparkhub:/mnt/extra-addons
+      - ./conf/odoo.conf:/etc/odoo/odoo.conf
+    restart: unless-stopped
+    networks:
+      - parkhub-net
+    command: >
+      odoo -u parkhub --dev=all
+  postgres:
+    image: postgres:15
+    env_file: .env
+    volumes:
+      - parkhub-db:/var/lib/postgresql/data/pgdata
+    restart: unless-stopped
+    networks:
+      - parkhub-net
+
+volumes:
+  parkhub-data:
+  parkhub-db:
+
+networks:
+  parkhub-net:

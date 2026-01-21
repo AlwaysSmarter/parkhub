@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="slot_unavailable" name="Unavailable">
+       <div style="margin-top:30%;margin-left:5px;font-size:40px;">Sorry slots are not available.</div> 
+    </template>
+</odoo>

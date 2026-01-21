@@ -1,0 +1,15 @@
+<odoo>
+    <record id="parking_floor_view_leaflet_map" model="ir.ui.view">
+        <field name="name">parking.floor.view.leaflet.map</field>
+        <field name="model">parking.floor</field>
+        <field name="arch" type="xml">
+            <leaflet_map
+                string="Map View"
+                latitude_field="latitude"
+                longitude_field="longitude"
+                geojson_field="geojson"
+                label_field="name"
+            />
+        </field>
+    </record>
+</odoo>

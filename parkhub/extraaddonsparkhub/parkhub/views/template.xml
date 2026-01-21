@@ -1,0 +1,483 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (c) 2015-Present Webkul Software Pvt. Ltd. (<https://webkul.com/>) -->
+<!-- See LICENSE file for full copyright and licensing details. -->
+<!-- License URL : https://store.webkul.com/license.html/ -->
+<odoo>
+
+  	<template id="parking_dashboard_template" name="Parking Dashboard" >
+  		<div class="main_body card col-12">
+  			<header class="shadow bg-white">
+  				<div class="row p-3">
+  					<div class="col-1 ml-md-16 mt8 parking_side_nav">
+  						<span style="font-size:30px;cursor:pointer">&#9776;</span>
+  					</div>
+  					<div class="col-10">
+              <span>
+    						<img
+    							src="/parkhub/static/image/dashboard/header.svg"
+    							alt="Not Found!"
+    							class="img-fluid"/>
+            </span>
+  					</div>
+  				</div>
+  			</header>
+  			<main class="parking_dashboard_main row">
+  				<section class="col-2 side_section">
+  					<div class="dashboard_left_panel_condition h-100">
+  						<t t-call="parkhub.dashboard_left_panel"/>
+  					</div>
+  				</section>
+					<section class="col-10 bg-gray dashboard_parking_main">
+						<div class="parking_floor_condition pl-md-4 pl-2">
+							<t t-call="parkhub.parking_floor_template"/>
+						</div>
+						<div class="parking_zone_condition d-none pl-md-4 pl-2">
+							<t t-call="parkhub.dashboard_zone_template"/>
+						</div>
+						<div class="parking_stats_condition d-none pl-md-4 pl-2">
+							<t t-call="parkhub.parking_stats_template"/>
+						</div>
+						<div class="parking_selected_floor_condition d-none pl-md-4 pl-2">
+							<t t-call="parkhub.parking_selected_floor_template"/>
+						</div>
+					</section>
+  			</main>
+  		</div>
+  	</template>
+
+  	<template id="dashboard_left_panel" name="Parking Left Panel">
+  		<nav class="shadow p-4 left_sidebar">
+  			<span>
+  				<li class="sidepanel_item row mt8 mb8 active">
+            <a href="#" class="ds_sidepanel_floor">
+    					<img
+    						src="/parkhub/static/image/dashboard/floor_active.svg"
+    						alt="Not Found!"
+    						class="img-fluid col-auto ds_floor_active_img"
+    					/>
+    					<img
+    						src="/parkhub/static/image/dashboard/floor_deactive.svg"
+    						alt="Not Found!"
+    						class="img-fluid col-auto ds_floor_deactive_img d-none"
+    					/>
+    					<span class="col-md-8 sidebar_text sidebar_floor_text sidebar_text_color">Floor</span>
+            </a>
+  				</li>
+  				<hr/>
+  				<li class="row mb8 mt8">
+            <a href="#" class="ds_sidepanel_zone">
+    					<img
+    						src="/parkhub/static/image/dashboard/zone_active.svg"
+    						alt="Not Found!"
+    						class="img-fluid col-auto ds_zone_active_img d-none"
+    					/>
+    					<img
+    						src="/parkhub/static/image/dashboard/zone_deactive.svg"
+    						alt="Not Found!"
+    						class="img-fluid col-auto ds_zone_deactive_img"
+    					/>
+    					<span class="col-md-8 sidebar_text sidebar_zone_text">Zone</span>
+            </a>
+  				</li>
+  				<hr/>
+  				<li class="row mb8 mt8">
+            <a href="#" class="ds_sidepanel_stats">
+    					<img
+    						src="/parkhub/static/image/dashboard/stats_active.svg"
+    						alt="Not Found!"
+    						class="img-fluid col-auto ds_stats_active_img d-none"
+    					/>
+    					<img
+    						src="/parkhub/static/image/dashboard/stats_deactive.svg"
+    						alt="Not Found!"
+    						class="img-fluid col-auto ds_stats_deactive_img"
+    					/>
+    					<span class="col-md-8 sidebar_text sidebar_stats_text">Stats</span>
+            </a>
+  				</li>
+  			</span>
+  		</nav>
+  	</template>
+
+  	<template id="dashboard_right_panel" name="Parking Right Panel">
+  		<aside style="margin-top:-10px" class="h-76">
+  			<div class="mt16 mr8 card shadow right_sidebar p-4">
+  				<h1>Stats</h1>
+  				<hr/>
+  				<div class="card shadow mt8 mb8 p-4" style="background: #E0F8FF;border-radius: 10px;">
+  					<div class="row">
+  						<div class="col-8 top_panel_zone_heading">Total Zone</div>
+  						<div class="col-4 top_panel_zone_heading parking_count"><t t-esc="total_zone"/></div>
+  						<div class="col-lg-9 col-12 top_panel_zone_sub_heading">The total zone on the floors</div>
+  						<div class="col-lg-3 col-md-12 col-3 top_panel_zone_view_all _action text-right pl-0" data-action="view_zones"><a href="#">View All</a></div>
+  					</div>
+  				</div>
+  				<div class="card shadow mb8 mt8 p-4" style="background: #D9FFE3;border-radius: 10px;">
+  					<div class="row">
+  						<div class="col-8 top_panel_zone_heading">Available Slots</div>
+  						<div class="col-4 top_panel_zone_heading parking_count"><t t-esc="available_slots"/></div>
+  						<div class="col-lg-9 col-12 top_panel_zone_sub_heading">The Available slots on the floors</div>
+  						<div class="col-lg-3 col-md-12 col-3 top_panel_zone_view_all _action text-right pl-0" data-action="avaialable_slots"><a href="#">View All</a></div>
+  					</div>
+  				</div>
+  				<div class="card shadow mb8 mt8 p-4" style="background: #FFEAEA;border-radius: 10px;">
+  					<div class="row">
+  						<div class="col-8 top_panel_zone_heading">Booked Slots</div>
+  						<div class="col-4 top_panel_zone_heading parking_count"><t t-esc="occupied_slots"/></div>
+  						<div class="col-lg-9 col-12 top_panel_zone_sub_heading">The Booked slots on the floors</div>
+  						<div class="col-lg-3 col-md-12 col-3 top_panel_zone_view_all _action text-right pl-0" data-action="occupied_slots"><a href="#">View All</a></div>
+  					</div>
+  				</div>
+  			</div>
+  		</aside>
+  	</template>
+
+  	<template id="dashboard_top_panel" name="Parking Top Panel">
+  		<div class="row mt16 mb16">
+  			<div class="col-md-4 col-12 pl-md-2 mb-md-0 mb-2">
+  				<div class="card top_panel_card mr-4 p-4" style="background: #E0F8FF;border-radius: 10px;">
+  					<div class="row">
+  						<div class="col-8 top_panel_zone_heading">Total Zone</div>
+  						<div class="col-4 top_panel_zone_heading parking_count"><t t-esc="total_zone"/></div>
+  						<div class="col-md-9 col-12 top_panel_zone_sub_heading">The Total zone on the floors     </div>
+  						<div class="col-md-3 col-12 top_panel_zone_view_all _action text-right pl-0" data-action="view_zones" t-att-data-selected_floor_id="selected_floor"><a href="#">View All</a></div>
+  					</div>
+  				</div>
+  			</div>
+  			<div class="col-md-4 col-12 pl-md-2 mb-md-0 mb-2">
+  				<div class="card top_panel_card mr-4 p-4" style="background: #D9FFE3;border-radius: 10px;">
+  					<div class="row">
+  						<div class="col-8 top_panel_zone_heading">Avaialable Slots</div>
+  						<div class="col-4 top_panel_zone_heading parking_count"><t t-esc="available_slots"/></div>
+  						<div class="col-md-9 col-12 top_panel_zone_sub_heading">The Avaialable slots on the floors</div>
+  						<div class="col-md-3 col-12 top_panel_zone_view_all _action text-right pl-0" data-action="avaialable_slots" t-att-data-selected_floor_id="selected_floor"><a href="#">View All</a></div>
+  					</div>
+  				</div>
+  			</div>
+  			<div class="col-md-4 col-12 pl-md-2 mb-md-0 mb-2">
+  				<div class="card top_panel_card mr-4 p-4" style="background: #FFEAEA;border-radius: 10px;">
+  					<div class="row">
+  						<div class="col-8 top_panel_zone_heading">Booked Slots</div>
+  						<div class="col-4 top_panel_zone_heading parking_count"><t t-esc="occupied_slots"/></div>
+  						<div class="col-md-9 col-12 top_panel_zone_sub_heading">The Booked slots on the floors</div>
+  						<div class="col-md-3 col-12 top_panel_zone_view_all _action text-right pl-0" data-action="occupied_slots" t-att-data-selected_floor_id="selected_floor"><a href="#">View All</a></div>
+  					</div>
+  				</div>
+  			</div>
+  		</div>
+  	</template>
+
+  	<template id="parking_floor_template" name="Parking Floors">
+  		<div class="row mt16">
+  			<div class="col-md-8 col-12">
+  				<h2 class="parking_heading">Floor</h2>
+  				<span class="parking_sub_heading">Here is the total floor data with stats</span>
+  			</div>
+  			<div class="col-md-4 col-12 float-right">
+          <div class="row">
+            <form class="col-12" action="#">
+              <div role="search" class="o_cp_searchview d-flex w-100">
+                <div role="search" aria-autocomplete="list" class="o_searchview form-control d-flex align-items-center py-1">
+                  <button type="submit" class="btn search_btn rounded-pill border-0 oe_search_button parking_search_btn d-none" aria-label="Search" title="Search"/>
+                  <i title="Search..." role="img" aria-label="Search..." class="o_searchview_icon oi oi-search me-2 parking_search_btn"></i>
+                  <div class="o_searchview_input_container">
+                    <input type="text" autofocus="" accesskey="Q" placeholder="Search..." role="searchbox" title="Search for records" class="o_searchview_input parking_search_input flex-grow-1 w-auto border-0"/>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+  			</div>
+  		</div>
+  		<div class="row">
+  			<div class="col-md-8 col-12 floor_main_box">
+  				<div class="row" id="parking_boxes">
+  					<t t-call="parkhub.parking_floor_boxes"/>
+  				</div>
+  			</div>
+  			<div class="col-md-4 col-12 floor_right_panel">
+  				<t t-call="parkhub.dashboard_right_panel"/>
+  			</div>
+  		</div>
+  	</template>
+
+  	<template id="parking_floor_boxes" name="Dashboard Floor">
+      <t t-if="floor_data">
+        <t t-foreach="floor_data" t-as="record">
+  		    <div class="col-md-4 col-6 pl-md-2 pl-0 mt-4">
+  			    <div class="card floor_box_card mr-2">
+      				<div class="p-0">
+      					<div class="d-flex">
+      						<div class="d-flex flex-column px-2 py-3">
+      							<button class="_action btn p-0">
+      								<a href="#"><h5 class="card-title floor_heading text-dark m-0 _action" t-att-data-selected_floor_id="record.id" t-att-data-selected_floor_name="record.name" t-esc="record.name"/></a>
+      							</button>
+      						</div>
+      						<div class="position-absolute dropleft" style="right:0;top:0;">
+                    <div class="dropdown">
+                        <a class="dropdown-toggle o-no-caret btn p-0" title="Languages Menu"
+                            aria-label="Dropdown menu" data-bs-display="static" data-bs-toggle="dropdown" href="#" role="button">
+                            ▼</a>
+                        <div class="dropdown-menu" role="menu">
+
+                      <a href="#" target="_blank" data-action="create_floor_booking" t-att-data-floor_id="record.id" class="_action dropdown-item">Create Booking</a>
+                      <a href="#" data-action="parking_floor_edit" t-att-data-floor_id="record.id" target="_blank" class="parking_floor_edit _action dropdown-item">Edit</a>
+                        </div>
+                    </div>
+      						</div>
+      					</div>
+      				</div>
+      	      <hr style="margin:0;"/>
+      				<div class="px-2 py-2">
+      					<div class="row p-md-2">
+      						<span class="parking_text floor_count_name col-8 pr-0">Total</span>
+      						<span
+      							class="floor_count parking_text text-right col-4 pl-0"
+      							t-esc="record.available+record.booked"
+      						/>
+      						<span class="parking_text floor_count_name col-8 pr-0">Available</span>
+      						<span
+      							class="floor_count parking_text text-right col-4 pl-0"
+      							t-esc="record.available"
+      						/>
+      						<span class="parking_text floor_count_name col-8 pr-0">Occupied</span>
+      						<span
+      							class="floor_count parking_text text-right col-4 pl-0"
+      							t-esc="record.booked"
+      						/>
+      					</div>
+      				</div>
+      				<div class="book_btn_grid mb-2">
+  					<button
+  						class="_action dashboard_buttons parking_booking_create_btn btn rounded-sm m-2 px-2 py-2 text-center"
+  						data-action="create_booking">
+  						<span class="parking_booking_create_btn_text">Create New</span>
+  					</button>
+  				</div>
+  			    </div>
+        	</div>
+        </t>
+      </t>
+      <t t-else="1">
+        <div t-if="search_term" class="alert alert-info mb-5 ml16 mt16">
+            No course was found matching your search <code><t t-esc="search_term"/></code>.
+        </div>
+      </t>
+  	</template>
+
+  	<template id="dashboard_zone_template" name="Parking Zones">
+  		<div class="row mt16">
+  			<div class="col-12">
+  				<h2 class="parking_heading">Zones</h2>
+  				<span class="parking_sub_heading">All zone stats are here</span>
+  			</div>
+  		</div>
+  		<t t-call="parkhub.dashboard_top_panel"/>
+  		<div class="row">
+  			<t t-call="parkhub.dashboard_zone_box"/>
+  		</div>
+  	</template>
+
+  	<template id="dashboard_zone_stats" name="Parking Zone Stats">
+  		<div class="col-12">
+  			<div class="mt16 mr8 card shadow right_sidebar p-4">
+  				<h1>Stats</h1>
+  				<hr/>
+  				<div class="bg-info card shadow mt8 mb8">
+  					<div class="row p-4">
+  						<span class="col-8"><h4>Total Zone</h4></span>
+  						<span class="col-4"><t t-esc="total_zone_count"/></span>
+  					</div>
+  				</div>
+  				<div class="bg-success card shadow mb8 mt8">
+  					<div class="row p-4">
+  						<span class="col-8"><h4>Avaialable Zone</h4></span>
+  						<span class="col-4"><t t-esc="available_zone_count"/></span>
+  					</div>
+  				</div>
+  				<div class="bg-danger card shadow mb8 mt8">
+  					<div class="row p-4">
+  						<span class="col-8"><h4>Occupied Zone</h4></span>
+  						<span class="col-4"><t t-esc="occupied_zone_count"/></span>
+  					</div>
+  				</div>
+  			</div>
+  		</div>
+  	</template>
+
+  	<template id="dashboard_zone_box" name="Dashboard Zone">
+      <t t-foreach="dashboard_vehicle_types_data" t-as="vehicle_type">
+        <div class="col-md-6 col-12 pl-md-2 mt-4">
+    			<div class="card zone_box_card mr-4">
+    				<div class="card-header font-weight-bold bg-transparent py-3">
+    					<div class="row justify-content-between">
+    						<div class="col-auto">
+    							<span class="sub_headings"><t t-esc="vehicle_type"/></span>
+    						</div>
+    					</div>
+    				</div>
+    				<div class="card-body zone_box_card_body row">
+    					<div t-foreach="dashboard_vehicle_types_data[vehicle_type]" t-as="vt" class="col-md-4 col-6">
+    						<div class="row">
+    							<div id="" class="col-6"><t t-esc="vt[0]"/></div>
+    							<div class="col-6">
+    								<t t-if="vt[1] == 'available'">
+    									<svg width="100" height="100">
+    										<rect width="15" height="15" style="fill: rgb(0 42 195);stroke-width:2;stroke: rgb(17 3 229);" />
+    									</svg>
+    								</t>
+    								<t t-else="1">
+    									<svg width="100" height="100">
+    										<rect width="15" height="15" style="fill: rgb(211 207 207);stroke-width:2;stroke: rgb(215 215 215);" />
+    									</svg>
+    								</t>
+    							</div>
+    						</div>
+    					</div>
+    				</div>
+    			</div>
+  		  </div>
+      </t>
+  	</template>
+
+  	<template id="parking_stats_template" name="Parking Statistics">
+  		<div class="row mt16">
+  			<div class="col-12 col-md-8">
+  				<h2 class="parking_heading">Stats</h2>
+  				<span class="parking_sub_heading">Here is the overall stats</span>
+  			</div>
+  		</div>
+  		<t t-call="parkhub.dashboard_top_panel"/>
+  		<div class="row">
+  			<t t-call="parkhub.parking_line_chart_template"/>
+  			<t t-call="parkhub.parking_pie_chart_template"/>
+  		</div>
+  	</template>
+
+  	<template id="parking_selected_floor_template" name="Parking Selected Floors">
+  		<div class="row mt16">
+        <nav aria-label="breadcrumb" class="col-md-8 d-none d-md-flex">
+            <ol class="breadcrumb bg-transparent mb-0 pl-0 py-0">
+                <li class="breadcrumb-item breadcrumb_text">
+                    <a href="#" class="ds_sidepanel_floor">Floors</a>
+                </li>
+                <li class="breadcrumb-item breadcrumb_text">
+                  <span t-esc="selected_floor_name"/>
+                </li>
+            </ol>
+        </nav>
+  			<div class="col-12">
+  				<h2 class="parking_heading">Floor</h2>
+  				<span class="parking_sub_heading">Here is the total floor data with stats</span>
+  			</div>
+  		</div>
+  		<t t-call="parkhub.dashboard_top_panel"/>
+  		<div class="row">
+  			<t t-call="parkhub.parking_floor_line_chart_template"/>
+  			<t t-call="parkhub.parking_floor_pie_chart_template"/>
+  		</div>
+  	</template>
+
+  	<template id="parking_floor_line_chart_template" name="Parking Floor Line Chart">
+      <div class="col-md-6 col-12 px-2 mb2">
+  		  <div class="card rounded border-0">
+  			<div class="card-header font-weight-bold bg-transparent py-3">
+  				<div class="row justify-content-between">
+  					<div class="col-auto">
+  						<div id="line_chart_label" class="sub_headings">Parking Type</div>
+  						<div>View Parking Type Stats of the floor</div>
+  					</div>
+  					<div class="col-auto">
+  						<input class="selected_floor" t-att-value="selected_floor" type="hidden"/>
+  						<select class="custom-select w-auto" id="parking_selected_floor_line_change">
+  							<option value="week" selected="true">Weekly</option>
+  							<option value="month">Monthly</option>
+  							<option value="year">Yearly</option>
+  						</select>
+  					</div>
+  				</div>
+  			</div>
+  			<div class="card-body">
+  				<canvas id="floor_bar_chart"/>
+  			</div>
+  		</div>
+      </div>
+  	</template>
+
+  	<template id="parking_floor_pie_chart_template" name="Parking Floor Pie Chart">
+      <div class="col-md-6 col-12 px-2 mb2">
+  		  <div class="card rounded border-0">
+  			<div class="card-header font-weight-bold bg-transparent py-3">
+  				<div class="row justify-content-between">
+  					<div class="col-auto">
+  						<div id="_label">Floor Stats</div>
+  						<div>View Zone-Wise Stats of the floor</div>
+  					</div>
+  					<div class="col-auto">
+  						<input class="selected_floor" t-att-value="selected_floor" type="hidden"/>
+  						<select class="custom-select w-auto" id="parking_selected_floor_pie_change">
+  							<option value="week" selected="true">Weekly</option>
+  							<option value="month">Monthly</option>
+  							<option value="year">Yearly</option>
+  						</select>
+  					</div>
+  				</div>
+  			</div>
+  			<div class="card-body">
+  				<canvas id="floor_pie_chart"/>
+  			</div>
+  		</div>
+      </div>
+  	</template>
+
+  	<template id="parking_line_chart_template" name="Parking Line Chart">
+      <div class="col-12 col-md-6 px-2 mb-4">
+  		  <div class="card rounded border-0 mr-4">
+  			<div class="card-header font-weight-bold bg-transparent py-3">
+  				<div class="row justify-content-between">
+  					<div class="col-auto">
+  						<div id="line_chart_label" class="sub_headings">Over All Occupied Stats</div>
+  						<div class="parking_sub_heading">Overall Booking Stats</div>
+  					</div>
+  					<div class="col-auto">
+              <select class="custom-select w-auto" id="parking_line_date_change">
+  							<option value="week" selected="true">Weekly</option>
+  							<option value="month">Monthly</option>
+  							<option value="year">Yearly</option>
+  						</select>
+  					</div>
+  				</div>
+  			</div>
+  			<div class="card-body">
+  				<canvas id="line_chart"/>
+  			</div>
+  		</div>
+      </div>
+  	</template>
+
+    <template id="parking_pie_chart_template" name="Parking Pie Chart">
+      <div class="col-12 col-md-6 px-2 mb-4">
+  		    <div class="card rounded border-0 mr-4">
+  			<div class="card-header font-weight-bold bg-transparent py-3">
+  				<div class="row justify-content-between">
+  					<div class="col-auto">
+  						<div id="_label" class="sub_headings">Over All Stats</div>
+  						<div class="parking_sub_heading">Select floors to view floor wise booking stats</div>
+  					</div>
+  					<div class="col-auto">
+  						<select class="custom-select w-auto" id="parking_pie_obj_change">
+  							<option value="week" selected="true">Weekly</option>
+  							<option value="month">Monthly</option>
+  							<option value="year">Yearly</option>
+  						</select>
+  					</div>
+  				</div>
+  			</div>
+  			<div class="card-body" style="height:447px;width:380px;margin-left:20%;">
+  				<canvas id="pie_chart" />
+  			</div>
+  		</div>
+      </div>
+  	</template>
+
+  </odoo>

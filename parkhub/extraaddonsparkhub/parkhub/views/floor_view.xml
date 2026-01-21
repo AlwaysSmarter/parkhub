@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="floor_tree_view" model="ir.ui.view">
+        <field name="name">Floor tree View</field>
+        <field name="model">parking.floor</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name" decoration-bf="1" />
+                <field name="if_zones" />
+                <field name="floor_capacity" />
+                <field name="create_uid" widget="many2one_avatar_user" />
+                <field name="create_date" widget="remaining_days" />
+            </tree>
+        </field>
+    </record>
+
+    <record id="floor_form_view" model="ir.ui.view">
+        <field name="name">Floor form View</field>
+        <field name="model">parking.floor</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <notebook>
+                        <page string="Parking">
+                            <div name="button_box" position="inside">
+                                <button class="oe_right oe_stat_button" icon="fa-building-o" type="object"
+                                    name="action_view_slots">
+                                    <field name="slots" string="Slots" widget="statinfo" />
+                                </button>
+                            </div>
+                            <label for="name" string="Name" class="oe_edit_only" />
+                            <div class="oe_title">
+                                <h1>
+                                    <field name="name" required='1' />
+                                </h1>
+                            </div>
+                            <field name="image" widget="image" class="oe_avatar" />
+                            <group>
+                                <group>
+
+                                    <field name="company_id" required='1' groups="base.group_multi_company" />
+                                    <field name="if_zones" />
+                                    <field name="floor_capacity"
+                                    invisible="if_zones == False"/>
+                                    <field name="street"/>
+                                    <field name="zip"/>
+                                    <field name="city"/>
+                                    <field name="state_id"/>
+                                    <field name="country_id"/>
+                                </group>
+                                <group>
+                                    <field name="create_uid" widget="many2one_avatar_user"
+                                        string="Created By" invisible="create_uid == False" />
+                                    <field name="create_date" string="Created On"
+                                    invisible="create_date == False"/>
+                                </group>
+                            </group>
+                            <separator string="Zones" colspan="4"
+                            invisible="if_zones == False"/>
+                            <button name="%(zone_action)d"
+                            type="action"
+                            string="Manage Zones"
+                            context="{'default_floor_id': active_id}"
+                            class="btn btn-primary"/>
+                            <field name="zones" mode="tree" invisible="if_zones == False">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="capacity"/>
+                                    <field name="vehicle_type"/>
+                                    <button name="%(zone_action)d"
+                                            type="action"
+                                            icon="fa-external-link"
+                                            context="{'form_view_ref': 'zone_form_view'}"
+                                            string="Open"/>
+                                </tree>
+                            </field>
+
+                            <separator string="Description" />
+                            <field name="description" />
+                        </page>
+                        <page string="Map Location">
+                            <group string="Map Location">
+                                <field name="geojson" invisible="1"/>
+                                <field name="map_preview" widget="parkhub.map_field" options="{'zoom': '15'}"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class='oe_chatter'>
+                    <field name="message_follower_ids" widget="mail_followers" />
+                    <field name='message_ids' widget='mail_thread' />
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="floor_search_view" model="ir.ui.view">
+        <field name="name">Floor search View</field>
+        <field name="model">parking.floor</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" />
+                <field name="zones" />
+                <filter string="With Zones" name="with_zones" domain="[('if_zones','=',True)]" />
+                <filter string="Without Zones" name="without_zones"
+                    domain="[('if_zones','=',False)]" />
+                <filter string="Archived" name="archived" domain="[('active','=',False)]"></filter>
+            </search>
+        </field>
+    </record>
+
+    <record id="parking_floor_view_leaflet_map" model="ir.ui.view">
+        <field name="name">parking.floor.view.leaflet.map</field>
+        <field name="model">parking.floor</field>
+        <field name="arch" type="xml">
+            <leaflet_map
+                string="Map View"
+                latitude_field="latitude"
+                longitude_field="longitude"
+                geojson_field="geojson"
+                label_field="name"
+            />
+        </field>
+    </record>
+
+     <record id="floor_action" model="ir.actions.act_window">
+        <field name="name">Parking Location</field>
+        <field name="res_model">parking.floor</field>
+        <field name="view_mode">tree,form,leaflet_map</field>
+        <field name="views" eval="[
+            (False, 'tree'),
+            (False, 'form'),
+            (ref('parking_floor_view_leaflet_map'), 'leaflet_map')
+        ]"/>
+    </record>
+</odoo>

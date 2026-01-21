@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="portal_my_home_menu_booking" name="Portal layout : Booking "
+        inherit_id="portal.portal_breadcrumbs" priority="10">
+        <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
+            <li t-if="page_name == 'booking' " t-attf-class="breadcrumb-item #{'active'}">
+                <a t-if="records" t-attf-href="/my/booking?{{ keep_query() }}">Booking</a>
+                <t t-else="">Booking</t>
+            </li>
+            <li t-if="records" class="breadcrumb-item active"><a t-attf-href="/my/booking">Booking</a>
+                / <t t-out="records.name" />
+            </li>
+        </xpath>
+    </template>
+
+    <template id="tmp_booking_data" name="Parking Detail">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True" />
+            <t t-call="portal.portal_searchbar">
+                <t t-set="title">Booking</t>
+            </t>
+            <t t-if="booking" t-call="portal.portal_table">
+                <thead>
+                    <tr class="active">
+                        <th>Name </th>
+                        <th>Vehicle No.</th>
+                        <th>Check in</th>
+                        <th>Check out</th>
+                    </tr>
+                </thead>
+                <t t-foreach="booking" t-as="o">
+                    <tr>
+                        <td>
+                            <a t-attf-href="/my/booking/booking_id={{o.id}}">
+                                <t t-out="o.customer_name" />
+                            </a>
+                        </td>
+                        <td>
+                            <t t-out="o.vehicle_no" />
+                        </td>
+                        <td>
+                            <t t-out="o.check_in" />
+                        </td>
+                        <td>
+                            <t t-out="o.check_out" />
+                        </td>
+                    </tr>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <template id="tmp_bookingdata_info" name="Parking Booking Information"
+        inherit_id="portal.portal_sidebar" primary="True">
+        <xpath expr="//div[hasclass('o_portal_sidebar')]" position="inside">
+            <div class="row mt16 o_portal_sale_sidebar">
+                <t t-call="portal.portal_record_sidebar">
+                    <t t-set="classes" t-value="'col-lg-auto d-print-none'" />
+                    <t t-set="title">
+                        <h2 class="mb-0">
+                            <b t-field="records.balance" data-id="total_amount" />
+                        </h2>
+                    </t>
+                    <t t-set="entries">
+                        <ul class="list-group list-group-flush flex-wrap flex-row flex-lg-column">
+                            <li class="list-group-item d-grid align-content-start">
+                                <div class="o_download_pdf btn-toolbar flex-sm-nowrap">
+                                    <div class="btn-group flex-grow-1 me-1 mb-1">
+                                        <a class="btn btn-secondary o_download_btn" title="Download"><i
+                                                class="fa fa-download" /> Download</a>
+                                    </div>
+                                    <div class="btn-group flex-grow-1 mb-1">
+                                        <a
+                                            class="btn btn-secondary o_print_btn o_portal_invoice_print"
+                                            id="print_invoice_report" title="Print" target="_blank"><i
+                                                class="fa fa-print" /> Print</a>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="navspy list-group-item ps-0 flex-grow-1" t-ignore="true"
+                                role="complementary">
+                                <ul class="nav flex-column bs-sidenav"></ul>
+                            </li>
+                        </ul>
+                    </t>
+                </t>
+                <div id="quote_content" class="col-12 col-lg justify-content-end ">
+                    <div style="background-color:white">
+                        <div id="introduction" class="pb-2 pt-3 card-header bg-white">
+                            <img src='/web/binary/company_logo' class="float-right"
+                                style="max-height: 65px;"
+                                alt="Logo" />
+                            <h2 class="my-0" id="quote_header_3" data-anchor="true"> BookingNo-<t
+                                    t-esc="records.name" />
+                            </h2>
+                        </div>
+                        <div style="margin-left:10px"><br /><br />
+                        <span
+                                t-esc="records.customer.name" /><br />
+                        <span
+                                t-esc="records.customer.street" /><br />
+                        <span
+                                t-esc="records.customer.city" />,<span t-esc="records.customer.zip" /><br />
+                        <span
+                                t-esc="records.customer.state_id.name" /><br />
+                        <span
+                                t-esc="records.customer.country_id.name" /><br /> GSTIN:<span
+                                t-esc="records.customer.vat" /><br />
+                        </div>
+                        <h2 style="margin-left:10px;margin-top:80px">Booking
+                            Detail-</h2>
+                        <table style="margin-left:10px; margin-top:70px " class="table">
+                            <tr>
+                                <th>Check-in</th>
+                                <td>
+                                    <span t-esc="records.check_in" />
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Check-out</th>
+                                <td>
+                                    <span t-esc="records.check_out" />
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Vehicle Number</th>
+                                <td>
+                                    <span t-esc="records.vehicle_no" />
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Vehicle Type</th>
+                                <td>
+                                    <span t-esc="records.vehicle_type.name" />
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Duration</th>
+                                <td><span t-esc="records.duration" /> Hours</td>
+                            </tr>
+                            <tr>
+                                <th>Balance</th>
+                                <td>
+                                    <span t-esc="records.balance" />
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div id="booking_communication" class="mt-4">
+                        <h2>History</h2>
+                        <t t-call="portal.message_thread">
+                            <t t-set="object" t-value="records" />
+                        </t>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+    </template>
+</odoo>

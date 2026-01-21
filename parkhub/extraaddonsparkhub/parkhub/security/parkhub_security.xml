@@ -1,0 +1,142 @@
+<odoo>
+    <data noupdate="0">
+
+        <record id="parking_category" model="ir.module.category">
+            <field name="name">Parking Management</field>
+            <field name="description">Permissions for parking management.</field>
+            <field name="sequence">16</field>
+        </record>
+
+        <record id="parkhub_user" model="res.groups">
+            <field name="name">User</field>
+            <field name="category_id" ref="parking_category" />
+            <field name="implied_ids" eval="[(4, ref('account.group_account_invoice'))]" />
+            <field name="comment">The user will have access to only some fields.</field>
+        </record>
+
+        <record id="parkhub_manager" model="res.groups">
+            <field name="name">Manager</field>
+            <field name="category_id" ref="parking_category" />
+            <field name="implied_ids"
+                eval="[(4, ref('parkhub.parkhub_user')),(4, ref('account.group_account_invoice'))]" />
+            <field name="comment">The manager will have access to all fields.</field>
+        </record>
+
+        <record id="base.user_admin" model="res.users">
+            <field eval="[(4, ref('parkhub.parkhub_manager'))]" name="groups_id" />
+        </record>
+    </data>
+    <data noupdate="1">
+        <record id="group_parkhub_client" model="res.groups">
+          <field name="name">ParkHub Client</field>
+          <field name="category_id" ref="base.module_category_hidden"/>
+        </record>
+
+        <record id="group_parkhub_manager" model="res.groups">
+          <field name="name">ParkHub Manager</field>
+          <field name="category_id" ref="base.module_category_hidden"/>
+        </record>
+
+        <record id="group_parkhub_controller" model="res.groups">
+          <field name="name">ParkHub Controller</field>
+          <field name="category_id" ref="base.module_category_hidden"/>
+        </record>
+
+        <record id="group_parkhub_controller_supervisor" model="res.groups">
+          <field name="name">ParkHub Controller Supervisor</field>
+          <field name="category_id" ref="base.module_category_hidden"/>
+        </record>
+
+        <record id="group_parkhub_controller_commander" model="res.groups">
+          <field name="name">ParkHub Controller Commander</field>
+          <field name="category_id" ref="base.module_category_hidden"/>
+        </record>
+        <record model="ir.rule" id="parkhub_user_rule">
+            <field name="name">Parking User</field>
+            <field name="model_id" ref="model_parking_booking" />
+            <field name="domain_force">
+                [('create_uid','=',user.id),'|',('company_id','=',user.company_id.id),('company_id','=',False)]</field>
+            <field name="groups" eval="[(4,ref('parkhub.parkhub_user'))]" />
+        </record>
+
+        <record model="ir.rule" id="parking_floor_user_rule">
+            <field name="name">Parking Floor</field>
+            <field name="model_id" ref="model_parking_floor" />
+            <field name="domain_force">
+                ['|',('company_id','=',user.company_id.id),('company_id','=',False)]</field>
+            <field name="groups" eval="[(4,ref('parkhub.parkhub_user'))]" />
+        </record>
+
+        <record model="ir.rule" id="parking_zone_user_rule">
+            <field name="name">Parking Zone</field>
+            <field name="model_id" ref="model_parking_zone" />
+            <field name="domain_force">
+                ['|',('company_id','=',user.company_id.id),('company_id','=',False)]</field>
+            <field name="groups" eval="[(4,ref('parkhub.parkhub_user'))]" />
+        </record>
+
+        <record model="ir.rule" id="parking_pricing_user_rule">
+            <field name="name">Parking Pricing</field>
+            <field name="model_id" ref="model_parking_pricing" />
+            <field name="domain_force">
+                ['|',('company_id','=',user.company_id.id),('company_id','=',False)]</field>
+            <field name="groups" eval="[(4,ref('parkhub.parkhub_user'))]" />
+        </record>
+
+        <record model="ir.rule" id="parkhub_manager_rule">
+            <field name="name">Parking Manager</field>
+            <field name="model_id" ref="model_parking_booking" />
+            <field name="domain_force">[(1,'=',1)]</field>
+            <field name="groups" eval="[(4,ref('parkhub.parkhub_manager'))]" />
+        </record>
+
+        <record model="ir.rule" id="parking_floor_manager_rule">
+            <field name="name">Parking Floor</field>
+            <field name="model_id" ref="model_parking_floor" />
+            <field name="domain_force">[(1,'=',1)]</field>
+            <field name="groups" eval="[(4,ref('parkhub.parkhub_manager'))]" />
+        </record>
+
+        <record model="ir.rule" id="pass_booking_manager_rule">
+            <field name="name">Pass Manager</field>
+            <field name="model_id" ref="model_pass_booking" />
+            <field name="domain_force">[(1,'=',1)]</field>
+            <field name="groups" eval="[(4,ref('parkhub.parkhub_manager'))]" />
+        </record>
+
+        <record model="ir.rule" id="customer_pass_manager_rule">
+            <field name="name">Custmer pass</field>
+            <field name="model_id" ref="model_customer_pass" />
+            <field name="domain_force">[(1,'=',1)]</field>
+            <field name="groups" eval="[(4,ref('parkhub.parkhub_manager'))]" />
+        </record>
+
+        <record model="ir.rule" id="pass_booking_custmer_rule">
+            <field name="name">Pass Custmer</field>
+            <field name="model_id" ref="model_pass_booking" />
+            <field name="domain_force">[(1,'=',1)]</field>
+            <field name="groups" eval="[(4,ref('parkhub.parkhub_user'))]" />
+        </record>
+
+        <record id="customer_pass_custmer_rule" model="ir.rule">
+            <field name="name">Custmer Pass</field>
+            <field name="model_id" ref="model_customer_pass" />
+            <field name="groups" eval="[(4, ref('parkhub.parkhub_user'))]" />
+            <field name="domain_force"> ['|',('create_uid','=',False),('create_uid','=',user.id)] </field>
+        </record>
+
+        <record model="ir.rule" id="parking_zone_manager_rule">
+            <field name="name">Parking Zone</field>
+            <field name="model_id" ref="model_parking_zone" />
+            <field name="domain_force">[(1,'=',1)]</field>
+            <field name="groups" eval="[(4,ref('parkhub.parkhub_manager'))]" />
+        </record>
+
+        <record model="ir.rule" id="parking_pricing_manager_rule">
+            <field name="name">Parking Pricing</field>
+            <field name="model_id" ref="model_parking_pricing" />
+            <field name="domain_force">[(1,'=',1)]</field>
+            <field name="groups" eval="[(4,ref('parkhub.parkhub_manager'))]" />
+        </record>
+    </data>
+</odoo>

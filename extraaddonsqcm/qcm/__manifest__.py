@@ -1,0 +1,42 @@
+{
+    "name": "Qatar Care Medical",
+    "version": "1.0",
+    "summary": "Patient Support Program Management",
+    "category": "Healthcare",
+    "author": "Qatar Care Medical",
+    "depends": ["base","mail"],
+    "data": [
+        "security/security.xml",
+        "security/qcm_groups.xml",
+        "security/ir.model.access.csv",
+        'data/ir_sequence_data.xml',
+        # "views/qcm_patient_assessment_views.xml",
+        # "views/qcm_patient_prescription_views.xml",
+        "views/qcm_templates.xml",
+        "views/qcm_active_substance_views.xml",
+        "views/qcm_medication_route_views.xml",
+        "views/qcm_medication_import_views.xml",
+        "views/qcm_medication_views.xml",
+        # "views/qcm_liaison_payment_views.xml",
+        # "views/qcm_res_partner_views.xml",
+        "views/qcm_patient_views.xml",
+        "views/qcm_physician_views.xml",
+        "views/qcm_pharmacy_views.xml",
+        "views/wizard/client_reject_wizard_views.xml",
+        "views/wizard/qatarcare_reject_wizard_views.xml",
+        "views/qcm_prescription_views.xml",
+        "views/qcm_menus.xml",
+
+        "report/qcm_prescription_report.xml",
+        "views/reports/report_prescription_template.xml",
+    ],
+    'assets': {
+        'web.assets_backend': [
+            'qcm/static/src/css/qcm.css',
+            'qcm/static/src/js/remove_branding.js',
+        ],
+    },
+    "installable": True,
+    "application": True,
+    "license": "LGPL-3"
+}

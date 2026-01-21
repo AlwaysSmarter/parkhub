@@ -1,0 +1,66 @@
+<odoo>
+  <template id="report_prescription" name="Medical Prescription Report">
+    <t t-call="web.external_layout">
+      <t t-set="doc" t-value="docs[0]"/>
+      <t t-set="company" t-value="doc.company_id"/>
+
+      <main>
+        <!-- HEADER -->
+        <div class="my-header" style="border-bottom: 1px solid #ccc; margin-bottom: 20px; display: flex; justify-content: space-between;">
+          <div>
+            <img t-if="company.logo" t-att-src="'data:image/png;base64,%s' % company.logo.decode('utf-8')" style="width: 150px;"/>
+          </div>
+          <div style="text-align: right; font-size: 12px;">
+            <strong t-esc="company.name"/><br/>
+            <span t-esc="company.street"/><br/>
+            <t t-if="company.city"><span t-esc="company.city"/></t><t t-if="company.state_id">, <span t-esc="company.state_id.name"/></t><br/>
+            <t t-if="company.country_id"><span t-esc="company.country_id.name"/></t>
+          </div>
+        </div>
+
+        <!-- TITLE -->
+        <div class="text-center" style="font-size: 20px; margin: 20px 0;">
+          <strong>Medical Prescription</strong><br/>
+          <span t-esc="doc.name"/>
+        </div>
+
+        <!-- DETAILS -->
+        <p><strong>Date:</strong> <span t-esc="doc.prescription_date"/></p>
+        <p><strong>Physician:</strong> <span t-esc="doc.physician_id.name"/></p>
+        <p><strong>Patient:</strong> <span t-esc="doc.patient_id.name"/></p>
+        <p><strong>Diagnosis:</strong> <t t-esc="doc.diagnosis"/></p>
+
+        <!-- MEDICATION LINES -->
+        <h3>Prescribed Medications</h3>
+        <table class="table table-sm table-bordered o_main_table">
+          <thead>
+            <tr>
+              <th>Medication</th>
+              <th>Concentration</th>
+              <th>Dosage</th>
+              <th>Frequency</th>
+              <th>Duration</th>
+            </tr>
+          </thead>
+          <tbody>
+            <t t-foreach="doc.prescription_line_ids" t-as="line">
+              <tr>
+                <td><span t-esc="line.medication_id.name"/></td>
+                <td><span t-esc="line.medication_concentration"/></td>
+                <td><span t-esc="line.dosage"/></td>
+                <td><span t-esc="line.frequency"/></td>
+                <td><span t-esc="line.duration"/></td>
+              </tr>
+            </t>
+          </tbody>
+        </table>
+
+        <!-- CLINICAL NOTES -->
+        <t t-if="doc.clinical_notes">
+          <h3>Clinical Notes</h3>
+          <p t-esc="doc.clinical_notes"/>
+        </t>
+      </main>
+    </t>
+  </template>
+</odoo>

@@ -1,0 +1,27 @@
+<odoo>
+    <!-- Top Menu: QCM -->
+    <menuitem id="qcm_menu_root" name="QCM" sequence="10" />
+
+    <!-- Sub Menu: Medical -->
+    <menuitem id="menu_qcm_patients_root" name="Medical" parent="qcm_menu_root" sequence="10"/>
+        <menuitem id="menu_qcm_patient_list"
+                      name="All Patients"
+                      parent="menu_qcm_patients_root"
+                      action="action_qcm_patient"/>
+        <menuitem id="menu_qcm_prescription" name="Prescriptions" parent="menu_qcm_patients_root" action="action_qcm_prescription"/>
+
+    <!-- Sub Menu: Configuration -->
+    <menuitem id="qcm_menu_configuration" name="Configuration" parent="qcm_menu_root" sequence="20" />
+        <menuitem id="menu_qcm_active_substance" name="Active Substances"
+                  parent="qcm_menu_configuration" action="action_qcm_active_substance" sequence="20"/>
+        <menuitem id="menu_qcm_medication_route"
+                  name="Medication Routes"
+                  parent="qcm_menu_configuration"
+                  action="action_qcm_medication_route"
+                  sequence="30"/>
+        <menuitem id="menu_qcm_medication" name="Medications"
+                  parent="qcm_menu_configuration" action="action_qcm_medication" sequence="40"/>
+        <menuitem id="menu_qcm_physician" name="Physicians" parent="qcm_menu_configuration" action="action_qcm_physician" sequence="50"/>
+        <menuitem id="menu_qcm_pharmacy" name="Pharmacies" parent="qcm_menu_configuration" action="action_qcm_pharmacy" sequence="60"/>
+
+</odoo>

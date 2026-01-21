@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="vehicle_type_tree_view" model="ir.ui.view">
+        <field name="name">Vehicle type tree View</field>
+        <field name="model">vehicle.type</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="sequence" widget="handle" />
+                <field name="name" decoration-bf="1" />
+                <field name="create_date" widget="remaining_days" />
+            </tree>
+        </field>
+    </record>
+
+    <record id="vehicle_type_form_view" model="ir.ui.view">
+        <field name="name">Vehicle type form View</field>
+        <field name="model">vehicle.type</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" />
+                            <field name="sequence" />
+                        </group>
+                        <group>
+                            <field name="create_uid" widget="many2one_avatar_user"
+                            invisible="create_uid == False"/>
+                            <field name="create_date"
+                            invisible="create_date == False"/>
+                        </group>
+                    </group>
+                    <separator string="Description" />
+                    <field name="description" />
+                </sheet>
+                <div class='oe_chatter'>
+                    <field name="message_follower_ids" widget="mail_followers" />
+                    <field name='message_ids' widget='mail_thread' />
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="category_action" model="ir.actions.act_window">
+        <field name="name">Vehicle type</field>
+        <field name="res_model">vehicle.type</field>
+        <field name="domain"></field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

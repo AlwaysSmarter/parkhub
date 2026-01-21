@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- FORM VIEW -->
+    <record id="map_location_view_form" model="ir.ui.view">
+        <field name="name">map.location.view.form</field>
+        <field name="model">map.location</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="latitude"/>
+                        <field name="longitude"/>
+                    </group>
+
+                    <group>
+                        <separator string="Interactive Map" colspan="2"/>
+                        <field name="geojson" invisible="1"/>
+                        <field name="map_preview"
+                           widget="parkhub.map_field"
+                           options="{'zoom': '15'}" />
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- TREE VIEW -->
+    <record id="map_location_view_tree" model="ir.ui.view">
+        <field name="name">map.location.view.tree</field>
+        <field name="model">map.location</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="latitude"/>
+                <field name="longitude"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- LEAFLET MAP VIEW -->
+    <record id="map_location_view_leaflet_map" model="ir.ui.view">
+        <field name="name">map.location.view_leaflet.map</field>
+        <field name="model">map.location</field>
+        <field name="arch" type="xml">
+            <leaflet_map
+                string="Map View"
+                latitude_field="latitude"
+                longitude_field="longitude"
+                geojson_field="geojson"
+                label_field="name"
+            />
+        </field>
+    </record>
+
+    <!-- ACTION -->
+    <record id="map_location_root_action" model="ir.actions.act_window">
+        <field name="name">Map Locations</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">map.location</field>
+        <field name="view_mode">tree,form,leaflet_map</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a new map location to see it on the map.
+            </p>
+        </field>
+    </record>
+
+    <!-- MENU -->
+    <menuitem id="map_location_root"
+              name="Map Locations"
+              sequence="10"/>
+
+    <menuitem id="map_location_menu_root_action"
+              name="All Locations"
+              parent="map_location_root"
+              action="map_location_root_action"
+              sequence="10"/>
+
+</odoo>

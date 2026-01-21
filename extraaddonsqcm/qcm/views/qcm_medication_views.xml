@@ -1,0 +1,63 @@
+<odoo>
+    <!-- Tree View -->
+    <record id="view_qcm_medication_tree" model="ir.ui.view">
+        <field name="name">qcm.medication.tree</field>
+        <field name="model">qcm.medication</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="image" widget="image" class="qcm_tree_img"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="is_active"/>
+                <field name="active_substance_id"/>
+                <field name="route_id"/>
+                <field name="concentration"/>
+                <field name="dosage_form"/>
+
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_qcm_medication_form" model="ir.ui.view">
+        <field name="name">qcm.medication.form</field>
+        <field name="model">qcm.medication</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <!-- Right: Medication Info -->
+                            <field name="name"/>
+                            <field name="code"/>
+                            <field name="is_active"/>
+                            <field name="manufacturer"/>
+                        </group>
+                        <group>
+                            <!-- Left: Medication Image -->
+                            <field name="image" widget="image" style="max-width: 300px; max-height: 400px; object-fit: contain; border: 1px solid #ccc;" />
+                        </group>
+                    </group>
+
+                    <group>
+                        <field name="active_substance_id"/>
+                        <field name="concentration"/>
+                        <field name="route_id"/>
+                        <field name="dosage_form"/>
+                        <field name="notes"/>
+                    </group>
+
+                </sheet>
+            </form>
+        </field>
+
+    </record>
+
+    <!-- Action -->
+    <record id="action_qcm_medication" model="ir.actions.act_window">
+        <field name="name">Medications</field>
+        <field name="res_model">qcm.medication</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+</odoo>

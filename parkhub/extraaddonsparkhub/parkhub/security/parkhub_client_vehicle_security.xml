@@ -1,0 +1,12 @@
+<odoo>
+  <record id="parkhub_client_vehicle_rule_portal_own" model="ir.rule">
+    <field name="name">Client Vehicles - Portal Users - Own Records Only</field>
+    <field name="model_id" ref="model_parkhub_client_vehicle"/>
+    <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+    <field name="domain_force">[('partner_id', '=', user.partner_id.id)]</field>
+    <field name="perm_read" eval="1"/>
+    <field name="perm_write" eval="1"/>
+    <field name="perm_create" eval="1"/>
+    <field name="perm_unlink" eval="0"/>
+  </record>
+</odoo>

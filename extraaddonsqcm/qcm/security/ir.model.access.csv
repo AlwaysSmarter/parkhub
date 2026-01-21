@@ -1,0 +1,27 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_qcm_medication_user,qcm.medication.user,model_qcm_medication,base.group_user,1,1,1,1
+access_qcm_medication_import_wizard,qcm.medication.import.wizard,model_qcm_medication_import_wizard,base.group_user,1,1,1,0
+access_qcm_medication_route_user,qcm.medication.route.user,model_qcm_medication_route,base.group_user,1,1,1,1
+access_qcm_active_substance_user,qcm.active.substance.user,model_qcm_active_substance,base.group_user,1,1,1,1
+access_qcm_patient_res_partner,qcm.patient.res.partner,base.model_res_partner,base.group_user,1,1,1,1
+access_qcm_physician_user,qcm.physician.user,model_qcm_physician,base.group_user,1,1,1,0
+access_qcm_patient_user,qcm.physician.user,model_qcm_patient,base.group_user,1,1,1,0
+access_qcm_prescription_user,qcm.prescription.user,model_qcm_prescription,base.group_user,1,1,1,0
+access_qcm_prescription_line_user,qcm.prescription.line.user,model_qcm_prescription_line,base.group_user,1,1,1,0
+access_qcm_pharmacy_user,qcm.pharmacy.user,model_qcm_pharmacy,base.group_user,1,1,1,0
+access_prescription_physician,qcm.prescription.physician,model_qcm_prescription,qcm.group_qcm_physician,1,1,1,0
+access_prescription_supervisor,qcm.prescription.supervisor,model_qcm_prescription,qcm.group_qcm_client_supervisor,1,1,0,0
+access_prescription_liaison,qcm.prescription.liaison,model_qcm_prescription,qcm.group_qcm_liaison_officer,1,1,0,0
+access_prescription_admin,qcm.prescription.admin,model_qcm_prescription,qcm.group_qcm_qatarcare_admin,1,1,1,1
+access_res_partner_physician,qcm.res.partner.physician,base.model_res_partner,qcm.group_qcm_physician,1,1,0,0
+access_qcm_prescription_line_manager,qcm.prescription.line,model_qcm_prescription_line,base.group_user,1,1,1,1
+access_prescription_line_user,qcm.prescription.line,model_qcm_prescription_line,base.group_user,1,1,1,1
+access_client_reject_wizard_supervisor,qcm.client.reject.wizard.supervisor,model_qcm_client_reject_wizard,qcm.group_qcm_client_supervisor,1,1,1,0
+access_client_reject_wizard_admin,qcm.client.reject.wizard.admin,model_qcm_client_reject_wizard,qcm.group_qcm_qatarcare_admin,1,1,1,0
+access_qatarcare_reject_wizard_internal,qcm.qatarcare.reject.wizard.internal,model_qcm_qatarcare_reject_wizard,base.group_user,1,1,1,1
+access_qatarcare_reject_wizard_admin,qcm.qatarcare.reject.wizard.admin,model_qcm_qatarcare_reject_wizard,qcm.group_qcm_qatarcare_admin,1,1,1,0
+access_qatarcare_reject_wizard_settings_admin,qcm.qatarcare.reject.wizard.settings.admin,model_qcm_qatarcare_reject_wizard,base.group_system,1,1,1,0
+access_qcm_prescription_token_all,qcm.prescription.token all,model_qcm_prescription_token,base.group_system,1,1,1,0
+access_qcm_prescription_token_client,qcm.prescription.token client,model_qcm_prescription_token,qcm.group_qcm_client_supervisor,1,0,1,0
+access_qcm_prescription_token_qcadmin,qcm.prescription.token qcadmin,model_qcm_prescription_token,qcm.group_qcm_qatarcare_admin,1,0,1,0
+access_qcm_prescription_token_physician,qcm.prescription.token physician,model_qcm_prescription_token,qcm.group_qcm_physician,1,0,1,0

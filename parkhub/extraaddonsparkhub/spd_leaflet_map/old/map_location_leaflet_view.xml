@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="map_location_leaflet_map_view_form" model="ir.ui.view">
+        <field name="name">map.location.leaflet.map.view.form</field>
+        <field name="model">map.location</field>
+        <field name="arch" type="xml">
+            <leaflet_map string="Map View"
+                         latitude_field="latitude"
+                         longitude_field="longitude"
+                         label_field="name"/>
+        </field>
+    </record>
+
+    <record id="action_map_location_leaflet_map" model="ir.actions.act_window">
+        <field name="name">Location Map</field>
+        <field name="res_model">map.location</field>
+        <field name="view_mode">leaflet_map</field>
+    </record>
+
+    <menuitem id="menu_map_location_root" name="Map Locations" sequence="10"/>
+    <menuitem id="menu_map_location_map" name="View on Map"
+              parent="menu_map_location_root"
+              action="action_map_location_leaflet_map"/>
+</odoo>

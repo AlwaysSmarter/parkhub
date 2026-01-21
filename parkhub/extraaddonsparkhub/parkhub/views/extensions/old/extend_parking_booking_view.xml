@@ -1,0 +1,26 @@
+<odoo>
+  <record id="parkhub_parking_booking_view_form" model="ir.ui.view">
+    <field name="name">parking.booking.form.parkhub</field>
+    <field name="model">parking.booking</field>
+    <field name="inherit_id" ref="parkhub.booking_form_view"/>
+    <field name="priority">100</field>
+    <field name="arch" type="xml">
+
+      <!-- Înlocuiește câmpurile vehicle_no și vehicle_type -->
+      <xpath expr="//field[@name='vehicle_no']" position="replace">
+        <field name="client_vehicle_id"
+         domain="[('partner_id', '=', customer)]"
+         context="{'default_partner_id': customer}"
+         options="{'no_create': False, 'no_create_edit': False}"
+         modifiers='{"invisible": [["customer", "=", False]]}'/>
+
+        <field name="vehicle_no" readonly="state not in ['new']"/>
+      </xpath>
+
+      <xpath expr="//field[@name='vehicle_no']" position="replace">
+        <field name="vehicle_no"/>
+      </xpath>
+
+    </field>
+  </record>
+</odoo>

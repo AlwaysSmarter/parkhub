@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="paperformat_parking_violation" model="report.paperformat">
+            <field name="name">Custom Paper</field>
+            <field name="default" eval="True" />
+            <field name="format">custom</field>
+            <field name="page_height">300</field>
+            <field name="page_width">90</field>
+            <field name="orientation">Portrait</field>
+            <field name="margin_top">2.00</field>
+            <field name="margin_bottom">00.00</field>
+            <field name="margin_left">0.0</field>
+            <field name="margin_right">1.0</field>
+            <field name="header_line" eval="False" />
+            <field name="header_spacing">35</field>
+            <field name="dpi">125</field>
+        </record>
+        <record id="action_report_parking_violation" model="ir.actions.report">
+            <field name="name">Print Violation</field>
+            <field name="model">parking.violation</field>
+            <field name="report_type">qweb-pdf</field>
+
+            <field name="report_name">parkhub.report_parking_violation_document</field>
+            <field name="report_file">parkhub.report_parking_violation_document</field>
+            <field name="print_report_name">'Violation_%s' % (object.vehicle_no.replace("/", ""))</field>
+            <field name="binding_model_id" ref="model_parking_violation" />
+            <field name="paperformat_id" ref="parkhub.paperformat_parking_violation" />
+            <field name="binding_type">report</field>
+        </record>
+    </data>
+</odoo>

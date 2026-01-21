@@ -1,0 +1,111 @@
+<odoo>
+    <!-- Tree View -->
+    <record id="parking_violation_tree" model="ir.ui.view">
+        <field name="name">Parking Violation Tree</field>
+        <field name="model">parking.violation</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="booking_id"/>
+                <field name="vehicle_no"/>
+                <field name="violation_type"/>
+                <field name="observed_at"/>
+                <field name="violation_state"/>
+                <field name="officer_id" widget="many2one_avatar_user"/>
+                <field name="create_date" widget="remaining_days"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="parking_violation_form" model="ir.ui.view">
+        <field name="name">Parking Violation Form</field>
+        <field name="model">parking.violation</field>
+        <field name="arch" type="xml">
+            <form string="Parking Violation">
+                <header>
+                <button name="print_ticket" string="Print Ticket" type="object" class="oe_highlight"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="vehicle_no" readonly="1"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group>
+                            <field name="booking_id" readonly="1"/>
+                            <field name="violation_type"/>
+                            <field name="violation_state"/>
+                            <field name="observed_at"/>
+                        </group>
+                        <group>
+                            <field name="officer_id" readonly="1"/>
+                            <field name="create_date" readonly="1"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Proof Image 1">
+                            <group>
+                                <field name="proof_image_1" widget="image"/>
+                                <field name="proof_image_1_gis"/>
+                            </group>
+                        </page>
+                        <page string="Proof Image 2">
+                            <group>
+                                <field name="proof_image_2" widget="image"/>
+                                <field name="proof_image_2_gis"/>
+                            </group>
+                        </page>
+                        <page string="Legal Details">
+                            <field name="legal_basis"/>
+                        </page>
+                    </notebook>
+                </sheet>
+
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="parking_violation_search" model="ir.ui.view">
+        <field name="name">Parking Violation Search</field>
+        <field name="model">parking.violation</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="vehicle_no"/>
+                <field name="violation_type"/>
+                <field name="violation_state"/>
+                <field name="officer_id"/>
+                <field name="observed_at"/>
+                <filter name="archived" string="Archived" domain="[('active','=',False)]"></filter>
+                <group expand="0" string="Group By">
+                    <filter name="group_by_violation_type" string="Violation Type"
+                            context="{'group_by': 'violation_type'}"/>
+                    <filter name="group_by_officer" string="Controller"
+                            context="{'group_by': 'officer_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action Window -->
+    <record id="action_parking_violation" model="ir.actions.act_window">
+        <field name="name">Parking Violations</field>
+        <field name="res_model">parking.violation</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No parking violations recorded yet.
+            </p>
+        </field>
+    </record>
+
+
+
+</odoo>

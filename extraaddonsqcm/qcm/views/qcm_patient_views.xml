@@ -1,0 +1,63 @@
+<odoo>
+  <!-- Tree View -->
+  <record id="view_qcm_patient_tree" model="ir.ui.view">
+    <field name="name">qcm.patient.tree</field>
+    <field name="model">qcm.patient</field>
+    <field name="arch" type="xml">
+      <tree>
+        <field name="name"/>
+        <field name="qid"/>
+        <field name="gender"/>
+        <field name="birth_date"/>
+        <field name="age"/>
+      </tree>
+    </field>
+  </record>
+
+  <!-- Form View -->
+  <record id="view_qcm_patient_form" model="ir.ui.view">
+    <field name="name">qcm.patient.form</field>
+    <field name="model">qcm.patient</field>
+    <field name="arch" type="xml">
+      <form string="Patient">
+        <sheet>
+          <div class="oe_title">
+            <label for="name" class="oe_edit_only"/>
+            <h1><field name="name"/></h1>
+          </div>
+          <group col="2">
+            <field name="image_1920" widget="image" class="oe_avatar"/>
+            <field name="partner_id" invisible="1"/>
+          </group>
+          <group>
+            <field name="qid"/>
+            <field name="gender"/>
+            <field name="birth_date"/>
+            <field name="age"/>
+            <field name="nationality_id"/>
+          </group>
+          <group string="Qatar Address">
+            <field name="email"/>
+            <field name="mobile"/>
+            <field name="country_id"/>
+            <field name="area"/>
+            <field name="street_name"/>
+            <field name="building"/>
+            <field name="zone"/>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <!-- Action -->
+  <record id="action_qcm_patient" model="ir.actions.act_window">
+    <field name="name">Patients</field>
+    <field name="res_model">qcm.patient</field>
+    <field name="view_mode">tree,form</field>
+    <field name="help" type="html">
+      <p class="o_view_nocontent_smiling_face">Create your first patient</p>
+    </field>
+  </record>
+
+</odoo>

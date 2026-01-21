@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="parking_receipt_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <table
+                            class="table table-condensed table-bordered">
+                            <tr>
+                                <td colspan="2">
+                                    <img src='/web/binary/company_logo' class="float-right"
+                                        style="max-height: 65px;"
+                                        alt="Logo" />
+                                </td>
+                                <td colspan="2">Company Name</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong>Customer Name</strong>
+                                </td>
+                                <td>
+                                    <t t-esc="o.customer.name" />
+                                </td>
+                                <td>
+                                    <strong>Check- In<i class="fa fa-car" aria-hidden="true"></i></strong>
+                                </td>
+                                <td>
+                                    <t t-esc="o.check_in" />
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong>Vehicle No.</strong>
+                                </td>
+                                <td>
+                                    <t t-esc="o.vehicle_no" />
+                                </td>
+                                <td>
+                                    <strong>Check-Out<br /><i class="fa fa-car" aria-hidden="true"></i></strong>
+                                </td>
+                                <td>
+                                    <t t-esc="o.check_out" />
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong>Vehicle Type</strong>
+                                </td>
+                                <td>
+                                    <t t-esc="o.vehicle_type.name" />
+                                </td>
+                                <td>
+                                    <strong>Duration</strong>
+                                </td>
+                                <td>
+                                    <span style="text-transform: capitalize;">
+                                    <t t-if="o.check_out"><t t-esc="o.calculateduration()"/></t>
+                                    </span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong>Parked at</strong>
+                                </td>
+                                <td>
+                                    <t t-esc="o.floor_id.name" />
+                                </td>
+                                <td>
+                                    <strong>Amount</strong>
+                                </td>
+                                <td>
+                                    <t t-esc="o.advance_amount" />
+                                </td>
+                            </tr>
+                            <tr>
+                                <th colspan="4">
+                                    <strong>Status</strong> : <t t-esc="o.state" />
+                                </th>
+                            </tr>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,176 @@
+.sidebar_text_color{
+  color: #032fb0;
+}
+.left_sidebar {
+  height: 100%;
+  // width: 0;
+  // position: fixed;
+  z-index: 1;
+  // top: 0;
+  left: 0;
+  // background-color: #111;
+  // overflow-x: hidden;
+  transition: 0.5s;
+  padding-top: 60px;
+}
+
+.left_sidebar a {
+  // padding: 8px 8px 8px 32px;
+  text-decoration: none;
+  font-size: 25px;
+  color: #111111;
+  display: block;
+  transition: 0.3s;
+}
+
+.left_sidebar a:hover {
+  color: #9B9B9B;
+}
+
+.right_sidebar{
+    height: 100%;
+    z-index: 1;
+    right: 0;
+    overflow-x: hidden;
+    transition: 0.5s;
+    padding-top: 60px;
+}
+
+.dashboard_parking_main{
+  overflow-y:scroll;
+  overflow-x:hidden;
+  // position:relative;
+  display: block;
+  // flex-flow: row nowrap;
+  height: 500px;
+}
+
+.parking_booking_create_btn{
+  border: 2px solid #1E2282;
+  font-family: Montserrat;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 14px;
+  width: 90%;
+  line-height: 17px;
+  color: #1E2282;
+  align-self: center;
+	transition-duration: 0.4s;
+  	cursor: pointer;
+}
+
+.parking_booking_create_btn:hover {
+	background: #1E2282;
+	color: #FFFFFF;
+	.parking_booking_create_btn_text {
+		color: #FFFFFF;
+	}
+}
+
+.parking_booking_create_btn_text{
+  font-family: Montserrat;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 17px;
+  color: #1E2282;
+}
+
+.parking_text{
+    font-family: Montserrat;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 17px;
+    color: #333333;
+}
+
+.floor_heading{
+    font-family: Montserrat;
+    font-style: normal;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 20px;
+    color: #000000;
+}
+
+.parking_heading{
+    font-family: Montserrat;
+    font-style: normal;
+    font-weight: bold;
+    font-size: 20px;
+    line-height: 24px;
+    color: #41485A;
+}
+
+.parking_sub_heading{
+    font-family: Montserrat;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 17px;
+    color: #8C8C8C;
+}
+
+.top_panel_zone_heading{
+  font-family: Montserrat;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 20px;
+  color: #000000;
+}
+
+.top_panel_zone_sub_heading{
+  font-family: Montserrat;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 17px;
+  color: #8C8C8C;
+}
+
+.top_panel_zone_view_all{
+  font-family: Montserrat;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 17px;
+  text-decoration-line: underline;
+  color: #1E2282;
+}
+
+.parking_floor_menu{
+  font-family: Montserrat;
+	font-style: normal;
+	font-weight: 500;
+	font-size: 14px;
+	line-height: 17px;
+	text-transform: capitalize;
+	color: #4A6EEF;
+	.gateway_edit{
+		color: #6A707E;
+	}
+}
+
+.zone_box_card{
+  height: 300px;
+}
+
+.zone_box_card_body{
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.breadcrumb_text{
+  font-family: "Roboto", "Odoo Unicode Support Noto", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.9;
+  color: #212529;
+  text-align: left;
+}
+
+.parking_count{
+  text-align: right;
+}

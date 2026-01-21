@@ -1,0 +1,45 @@
+# Romanian translation for parkhub_client_vehicle
+msgid "Make"
+msgstr "Marcă"
+
+msgid "Model"
+msgstr "Model"
+
+msgid "Fuel Type"
+msgstr "Tip combustibil"
+
+msgid "Gasoline"
+msgstr "Benzină"
+
+msgid "Diesel"
+msgstr "Motorină"
+
+msgid "Hybrid"
+msgstr "Hibrid"
+
+msgid "Electric"
+msgstr "Electric"
+
+msgid "Plate Number"
+msgstr "Număr înmatriculare"
+
+msgid "Client"
+msgstr "Client"
+
+msgid "Vehicles can only be registered for clients who signed up through the site."
+msgstr "Vehiculele pot fi înregistrate doar pentru clienții care s-au înregistrat prin site."
+
+msgid "My Vehicles"
+msgstr "Vehiculele mele"
+
+msgid "Add Vehicle"
+msgstr "Adaugă vehicul"
+
+msgid "Add a New Vehicle"
+msgstr "Adaugă un vehicul nou"
+
+msgid "No vehicles registered yet."
+msgstr "Niciun vehicul înregistrat momentan."
+
+msgid "Save"
+msgstr "Salvează"

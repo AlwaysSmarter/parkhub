@@ -1,0 +1,25 @@
+<odoo>
+  <record id="floor_form_view_map_location" model="ir.ui.view">
+    <field name="name">floor.form.view.map.location</field>
+    <field name="model">parking.floor</field>
+    <field name="inherit_id" ref="parkhub.floor_form_view"/>
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='description']" position="after">
+        <group string="Map Location">
+            <field name="map_location_id" context="{'form_view_ref': 'parkhub.parkhub_map_location_form'}"/>
+            <group col="2">
+                <group>
+                <field name="latitude"/>
+                </group>
+                <group>
+                <field name="longitude"/>
+                </group>
+            </group>
+            <!-- Hidden GeoJSON -->
+            <field name="geojson" invisible="1"/>
+            <field name="map_preview" widget="parkhub.map_field" options="{'zoom': '15'}"/>
+        </group>
+      </xpath>
+    </field>
+  </record>
+</odoo>

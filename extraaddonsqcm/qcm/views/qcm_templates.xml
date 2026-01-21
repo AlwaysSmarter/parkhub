@@ -1,0 +1,20 @@
+<odoo>
+  <template id="error_template" name="QCM Error Page">
+    <html>
+      <head>
+        <title>Error</title>
+        <style>
+          body { font-family: sans-serif; padding: 40px; }
+          .container { max-width: 600px; margin: auto; }
+        </style>
+      </head>
+      <body>
+        <div class="container">
+          <h2>Error</h2>
+          <p t-esc="error"/>
+          <a href="/" class="btn btn-primary mt-3">Return to Home</a>
+        </div>
+      </body>
+    </html>
+  </template>
+</odoo>
